@@ -8,7 +8,7 @@ const last = computed(() => (hasShipped.value ? shipping : asking));
 </script>
 
 <template>
-  <div class="teams" aria-live="polite">
+  <div class="teams" aria-live="polite" data-example>
     <div v-for="{ lead, members } in [...teams, last]" :key="lead.name">
       <SidecarMember :member="lead" is-lead />
       <SidecarMember v-for="member in members" :key="member.name" class="ink-arrive" :member />

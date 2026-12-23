@@ -6,9 +6,17 @@ import { links } from "~/utils/site/links";
 import { seo } from "~/utils/site/seo";
 
 useHead({ titleTemplate: "%s" });
-useSeoMeta({ title: seo.home.title, description: seo.home.description });
-useSchemaOrg([defineWebPage({ "@type": "ProfilePage", mainEntity: { "@id": links.identity } })]);
-defineOgImage("Card", { title: "I build AI products end to end" });
+usePage(seo.home);
+useSchemaOrg([
+  defineSoftwareApp({
+    name: "Sidecar",
+    description: "A Mac app that runs many Claude Code agents at once. A lead splits the work and a team builds it.",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "macOS",
+    url: links.sidecar,
+    author: { "@id": links.identity },
+  }),
+]);
 
 const work: Row[] = [
   { name: "Klarna", text: ["The app 100 million people open every month"], aside: "Since 2025" },

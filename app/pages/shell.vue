@@ -3,13 +3,12 @@ import type { Row } from "~/components/site/rows.vue";
 import { links } from "~/utils/site/links";
 import { seo } from "~/utils/site/seo";
 
-const { description, title } = seo.shell;
+const { description, name } = seo.shell;
 
-useSeoMeta({ title, description });
-defineOgImage("Card", { title: "Plain words in, a shell command out" });
+usePage(seo.shell);
 useSchemaOrg([
   defineSoftwareApp({
-    name: title,
+    name,
     description,
     applicationCategory: "DeveloperApplication",
     author: { "@id": links.identity },

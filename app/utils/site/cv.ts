@@ -1,4 +1,4 @@
-import type { Run } from "./text";
+import type { Run } from "./text.ts";
 
 export type CvEntry = {
   title: string;

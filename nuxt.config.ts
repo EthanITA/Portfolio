@@ -4,14 +4,17 @@ import { join } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import tailwindAutoReference from "vite-plugin-vue-tailwind-auto-reference";
 
+import { cv } from "./app/utils/site/cv.ts";
 import { links } from "./app/utils/site/links.ts";
 import { type PageSeo, seo } from "./app/utils/site/seo.ts";
 
 const markdown = (page: PageSeo): { title: string; href: string; description: string } => ({
-  title: page.title,
+  title: page.name,
   href: `${links.site}${page.path}.md`,
   description: page.description,
 });
+
+const jobs = [...cv.experience, ...cv.work].map(({ org, title, when }) => `- ${title}, ${org}, ${when}`).join("\n");
 
 // Runs before first paint, so stops wait for the drop only when one will come, and gives up if the app never starts.
 const headScript = `(function(){var d=document.documentElement;d.dataset.motion=matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on";setTimeout(function(){if(!("ready" in d.dataset))d.dataset.motion="off"},3000)})()`;
@@ -39,11 +42,12 @@ const aiCrawlers = [
 export default defineNuxtConfig({
   aiReady: {
     contentSignal: { aiInput: true, aiTrain: true, search: true },
-    mdreamOptions: { filter: { exclude: ["[aria-hidden]"] } },
+    mdreamOptions: { filter: { exclude: ["[aria-hidden]", "[data-example]"] } },
     llmsTxt: {
       notes: [
         "I build AI products end to end. Agents write a lot of my code, and nothing goes out under my name that I can't explain.",
         "Software engineer at Klarna, AI product engineer at Moneyfarm, and the maker of Sidecar and AI Shell.",
+        `Work:\n\n${jobs}`,
       ].join("\n\n"),
       pages: false,
       sections: [
@@ -122,14 +126,20 @@ export default defineNuxtConfig({
       type: "Person",
       name: "Marco Dong",
       jobTitle: "AI Product Engineer",
+      description: seo.home.description,
       url: links.site,
-      address: { addressLocality: "Milan", addressCountry: "IT" },
+      address: { "@type": "PostalAddress", addressLocality: "Milan", addressCountry: "IT" },
       sameAs: [links.linkedin, links.github],
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "University of Bologna" },
         { "@type": "CollegeOrUniversity", name: "Bologna Business School" },
       ],
-      worksFor: { "@type": "Organization", name: "Klarna" },
+      worksFor: [
+        { "@type": "Organization", name: "Moneyfarm", url: "https://www.moneyfarm.com" },
+        { "@type": "Organization", name: "Klarna", url: "https://www.klarna.com" },
+        { "@type": "Organization", name: "Cela", url: links.cela },
+      ],
+      knowsAbout: cv.skills.flatMap(({ group, items }) => (group === "Spoken" ? [] : items)),
       knowsLanguage: ["it", "en"],
     },
   },

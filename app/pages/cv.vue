@@ -3,8 +3,7 @@ import { cv } from "~/utils/site/cv";
 import { links } from "~/utils/site/links";
 import { seo } from "~/utils/site/seo";
 
-useSeoMeta({ title: seo.cv.title, description: seo.cv.description });
-defineOgImage("Card", { title: cv.headline.replace(/\.$/, "") });
+usePage(seo.cv);
 
 const side = [
   { title: "Selected work", entries: cv.work },

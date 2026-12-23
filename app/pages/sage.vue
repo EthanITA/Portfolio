@@ -3,13 +3,12 @@ import type { Row } from "~/components/site/rows.vue";
 import { links } from "~/utils/site/links";
 import { seo } from "~/utils/site/seo";
 
-const { description, title } = seo.sage;
+const { description, name } = seo.sage;
 
-useSeoMeta({ title, description });
-defineOgImage("Card", { title: "Sage, a Mac assistant in the notch" });
+usePage(seo.sage);
 useSchemaOrg([
   defineSoftwareApp({
-    name: title,
+    name,
     description,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "macOS",

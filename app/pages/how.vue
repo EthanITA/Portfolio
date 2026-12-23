@@ -14,8 +14,7 @@ interface Step {
   what: string;
 }
 
-useSeoMeta({ title: seo.how.title, description: seo.how.description });
-defineOgImage("Card", { title: "Eight rules my agents work under" });
+usePage(seo.how);
 
 const rules: Rule[] = [
   {
