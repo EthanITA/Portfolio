@@ -13,8 +13,8 @@ const markdown = (page: PageSeo): { title: string; href: string; description: st
   description: page.description,
 });
 
-// Runs before first paint, so entrances hide only when they will play.
-const headScript = `(function(){var d=document.documentElement;d.dataset.motion=matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on";if(d.dataset.motion==="on"&&matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)").matches)d.dataset.motionWide="";setTimeout(function(){if(!("ready" in d.dataset))d.dataset.motion="off"},3000)})()`;
+// Runs before first paint, so stops wait for the drop only when one will come, and gives up if the app never starts.
+const headScript = `(function(){var d=document.documentElement;d.dataset.motion=matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on";setTimeout(function(){if(!("ready" in d.dataset))d.dataset.motion="off"},3000)})()`;
 
 const aiCrawlers = [
   "GPTBot",
@@ -39,21 +39,31 @@ const aiCrawlers = [
 export default defineNuxtConfig({
   aiReady: {
     contentSignal: { aiInput: true, aiTrain: true, search: true },
-    // How's review row is a picture of a diff that screen readers skip, and inside a list mdream runs its lines together.
-    mdreamOptions: { filter: { exclude: ["[data-review-row]"] } },
+    mdreamOptions: { filter: { exclude: ["[aria-hidden]"] } },
     llmsTxt: {
       notes: [
-        "I build AI products end to end. The agents write a lot of the code, and the standard is mine.",
-        "Software engineer at Klarna, AI product engineer at Moneyfarm, and founder of Cela, where I'm building Sidecar, Sage and AI Shell.",
-        "Three products, one rule. A step that only looks runs by itself. A step that changes something waits for you. A step you can't take back stops at the line, and the click is yours.",
+        "I build AI products end to end. Agents write a lot of my code, and nothing goes out under my name that I can't explain.",
+        "Software engineer at Klarna, AI product engineer at Moneyfarm, and the maker of Sidecar and AI Shell.",
       ].join("\n\n"),
       pages: false,
       sections: [
-        { title: "Sidecar, Sage and AI Shell", links: [seo.sidecar, seo.sage, seo.shell].map(markdown) },
+        {
+          title: "Sidecar and AI Shell",
+          links: [
+            {
+              title: "Sidecar",
+              href: links.sidecar,
+              description:
+                "Sidecar is a desktop app for macOS that runs many Claude Code agents at once. A lead splits the work, a team builds it, and they come to you only for an answer or a sign-off.",
+            },
+            { title: "Sidecar on GitHub", href: links.sidecarSource, description: "Open source, MIT." },
+            markdown(seo.shell),
+          ],
+        },
         {
           title: "Marco Dong",
           links: [
-            ...[seo.how, seo.about, seo.cv].map(markdown),
+            ...[seo.how, seo.about, seo.cv, seo.sage].map(markdown),
             { title: "Download PDF", href: `${links.site}/marco-dong-cv.pdf`, description: seo.cv.description },
           ],
         },
@@ -69,36 +79,27 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      // Light only until the dark palette is retuned in @cela/design; the stamp also beats an OS dark preference without JS.
-      htmlAttrs: { "data-theme": "light" },
-      meta: [{ name: "color-scheme", content: "light" }],
+      htmlAttrs: { "data-theme": "dark" },
+      meta: [{ name: "color-scheme", content: "dark" }],
       link: [
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
         { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         { rel: "manifest", href: "/site.webmanifest" },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/Geist-400.woff2", crossorigin: "" },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/Geist-500.woff2", crossorigin: "" },
       ],
       script: [{ innerHTML: headScript, tagPriority: "critical" }],
     },
   },
+  build: { transpile: ["@cela/design"] },
   compatibilityDate: "latest",
   css: ["~/assets/css/main.css"],
   devtools: { enabled: false },
-  experimental: { prerenderErrorPages: true },
-  fonts: {
-    defaults: { styles: ["normal"], subsets: ["latin", "latin-ext"] },
-    families: [
-      { name: "Plus Jakarta Sans", global: true, preload: true, weights: [400, 500, 600, 700] },
-      { name: "DM Mono", global: true, weights: [400, 500] },
-    ],
-  },
+  experimental: { prerenderErrorPages: true, viewTransition: true },
   // The CV links madong.me absolutely on purpose: the printed PDF has no page origin to resolve "/" against.
   linkChecker: { failOnError: true, skipInspections: ["absolute-site-urls"] },
   hooks: {
-    // Scenes, playgrounds and three load when they intersect, so no prerendered page may prefetch them, reduced motion included.
-    "build:manifest": (manifest) => {
-      for (const meta of Object.values(manifest)) meta.prefetch = false;
-    },
     // Vite writes its build manifest into the public root, and it maps the module graph down to local store paths.
     "nitro:build:public-assets": (nitro) => rm(join(nitro.options.output.publicDir, "manifest.json"), { force: true }),
     // @nuxtjs/robots pushes a noindex onto /404.html as if it were a client-only shell, but the prerendered error page carries its own.
@@ -108,9 +109,9 @@ export default defineNuxtConfig({
       });
     },
   },
-  modules: ["@nuxtjs/seo", "@nuxt/fonts", "@pinia/nuxt"],
+  modules: ["@nuxtjs/seo"],
   // Cloudflare Pages answers a folder index with a 308 to its trailing slash, and every canonical is slashless.
-  nitro: { prerender: { autoSubfolderIndex: false, crawlLinks: true, ignore: ["/film"], routes: ["/"] } },
+  nitro: { prerender: { autoSubfolderIndex: false, crawlLinks: true, routes: ["/"] } },
   ogImage: { defaults: { height: 630, width: 1200 }, zeroRuntime: true },
   routeRules: { "/200.html": { robots: false }, "/404.html": { robots: false } },
   robots: {

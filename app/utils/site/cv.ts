@@ -108,6 +108,6 @@ export const cv = {
     { group: "Languages", items: ["TypeScript", "Python", "JavaScript"] },
     { group: "Platform", items: ["Node.js", "PostgreSQL", "MongoDB", "AWS", "Docker", "Kubernetes", "Cloudflare", "DigitalOcean"] },
     { group: "Interface", items: ["Vue", "Nuxt", "React Native", "Tailwind", "Figma"] },
-    { group: "Spoken", items: ["Italian, native", "English, professional working"] },
+    { group: "Spoken", items: ["Italian (native)", "English (professional working)"] },
   ] satisfies CvSkill[],
 };

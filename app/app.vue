@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { pageTransition } from "~/utils/site/motion";
+onMounted(() => {
+  document.documentElement.dataset.ready = "true";
+});
 </script>
 
 <template>
   <NuxtLayout>
-    <NuxtPage :transition="pageTransition" />
+    <NuxtPage />
   </NuxtLayout>
 </template>

@@ -5,7 +5,7 @@ const { runs } = defineProps<{ runs: Run[] }>();
 </script>
 
 <template>
-  <template v-for="(run, i) in runs" :key="i">
+  <template v-for="(run, index) in runs" :key="index">
     <template v-if="typeof run === 'string'">{{ run }}</template>
     <code v-else-if="'code' in run" class="code">{{ run.code }}</code>
     <strong v-else-if="'strong' in run" class="strong">{{ run.strong }}</strong>
@@ -15,14 +15,14 @@ const { runs } = defineProps<{ runs: Run[] }>();
 
 <style scoped>
 .code {
-  @apply font-mono;
+  @apply font-mono text-[0.92em] text-ink;
 }
 
 .strong {
-  @apply font-semibold text-fg;
+  @apply font-medium text-ink;
 }
 
 .metric {
-  @apply font-mono font-medium text-accent tabular-nums;
+  @apply font-medium text-ink tabular-nums;
 }
 </style>
