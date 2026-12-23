@@ -1,27 +1,14 @@
 <script setup lang="ts">
-const { title = "Marco Dong", sub = "" } = defineProps<{ title?: string; sub?: string }>();
+const { title = "Marco Dong" } = defineProps<{ title?: string }>();
 
-// The renderer resolves no CSS custom properties, so the card spells out @cela/design's light palette.
-const ink = { color: "#17151e" };
-const muted = { color: "#6e6882" };
-const violet = { backgroundColor: "#7c3aed" };
+// The renderer resolves no CSS custom properties, so the card spells out Ink's dark raised surface and its ink.
+const page = { backgroundColor: "#141414", color: "#ffffff", fontFamily: "Geist" };
+const words = { fontSize: "104px", fontWeight: 500, letterSpacing: "-0.05em", lineHeight: 1, textWrap: "balance" };
 </script>
 
 <template>
-  <div class="flex h-full w-full flex-col justify-between p-20" :style="{ backgroundColor: '#f9f8f5', fontFamily: 'Plus Jakarta Sans' }">
-    <div class="flex items-center gap-5">
-      <div class="flex h-14 w-48 items-center justify-center rounded-full" :style="{ backgroundColor: ink.color }">
-        <div class="h-1 w-20 rounded-full" :style="violet" />
-      </div>
-      <span class="text-3xl font-bold tracking-tight" :style="ink">Marco Dong</span>
-    </div>
-    <div class="flex flex-col gap-6">
-      <span class="text-7xl font-bold tracking-tight" :style="ink">{{ title }}</span>
-      <span v-if="sub" class="text-4xl" :style="muted">{{ sub }}</span>
-    </div>
-    <div class="flex items-center gap-6">
-      <div class="h-1.5 w-40 rounded-full" :style="violet" />
-      <span class="text-2xl" :style="{ ...muted, fontFamily: 'DM Mono' }">madong.me</span>
-    </div>
+  <div class="flex h-full w-full flex-col justify-between p-20" :style="page">
+    <span class="text-3xl">Marco Dong</span>
+    <span :style="words">{{ title }}.</span>
   </div>
 </template>

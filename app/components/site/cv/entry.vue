@@ -6,55 +6,51 @@ const { entry } = defineProps<{ entry: CvEntry }>();
 
 <template>
   <div class="entry">
-    <div class="head">
+    <div>
       <h3 class="title">{{ entry.title }}</h3>
-      <div class="sub">
-        <span class="org">{{ entry.org }}</span>{{ " " }}
+      <p class="sub">
+        <span>{{ entry.org }}</span>{{ " " }}
         <span class="when">{{ entry.when }}</span>
-      </div>
+      </p>
     </div>
     <ul v-if="entry.points" class="points">
-      <li v-for="(point, i) in entry.points" :key="i"><SiteRuns :runs="point" /></li>
+      <li v-for="(point, index) in entry.points" :key="index"><SiteRuns :runs="point" /></li>
     </ul>
     <p v-if="entry.note" class="note"><SiteRuns :runs="entry.note" /></p>
-    <SiteCvTags v-if="entry.tech" :items="entry.tech" />
+    <p v-if="entry.tech" class="tech">{{ entry.tech.join(", ") }}</p>
   </div>
 </template>
 
 <style scoped>
 .entry {
-  @apply flex flex-col gap-1.5 break-inside-avoid print:gap-0.5;
-}
-
-.head {
-  @apply flex flex-col;
+  @apply flex break-inside-avoid flex-col gap-2 text-ink-secondary print:gap-0.5;
 }
 
 .title {
-  @apply typo-heading m-0;
+  @apply ink-text-heading text-ink print:text-sm/5;
 }
 
 .sub {
-  @apply flex flex-wrap items-baseline gap-x-2;
-}
-
-.org {
-  @apply typo-body text-muted;
+  @apply flex flex-wrap items-baseline justify-between gap-x-4 text-nav print:text-xs/4.5;
 }
 
 .when {
-  @apply typo-mono-meta leading-snug text-muted tabular-nums;
+  @apply tabular-nums;
 }
 
 .points {
-  @apply typo-body m-0 flex flex-col gap-0.5 ps-4 text-fg print:typo-caption print:gap-0 print:leading-snug;
+  @apply flex list-disc flex-col gap-1 ps-4.5 text-nav print:gap-0 print:text-xs/4.5;
 
   & li::marker {
-    @apply text-primary;
+    @apply text-ink-tertiary;
   }
 }
 
 .note {
-  @apply typo-body text-muted print:typo-caption print:leading-snug;
+  @apply text-nav print:text-xs/4.5;
+}
+
+.tech {
+  @apply ink-text-small text-ink-tertiary print:text-[11px]/4;
 }
 </style>

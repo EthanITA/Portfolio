@@ -1,32 +1,21 @@
-<script setup lang="ts">
-const route = useRoute();
-</script>
-
 <template>
-  <div class="shell">
-    <a class="skip" href="#content">Skip to content</a>
-    <SiteNav />
-    <main id="content" class="main" tabindex="-1">
-      <slot />
-    </main>
-    <SiteFooter :ends-on-contact="Boolean(route.meta.endsOnContact)" />
-  </div>
+  <a class="skip" href="#content">Skip to content</a>
+  <SiteHeader />
+  <main id="content" class="main" tabindex="-1">
+    <slot />
+  </main>
 </template>
 
 <style scoped>
-.shell {
-  @apply flex min-h-dvh flex-col;
-}
-
 .main {
-  @apply flex-1 pt-20 outline-none print:pt-0;
+  @apply outline-none;
 }
 
 .skip {
   @apply sr-only;
 
   &:focus-visible {
-    @apply not-sr-only fixed top-3 left-3 z-50 rounded-field bg-raised px-3 py-2 typo-body-md text-fg shadow-md focus-ring;
+    @apply not-sr-only fixed top-3 left-3 z-20 rounded-md bg-invert px-3 py-2 ink-text-body-strong text-on-invert;
   }
 }
 </style>

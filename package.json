@@ -11,25 +11,18 @@
     "generate": "nuxt generate",
     "postinstall": "nuxt prepare",
     "preview": "nuxt preview",
-    "sweep": "tsx tools/site/sweep.ts",
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
     "@cela/design": "github:cela-sage/design",
-    "@nuxt/fonts": "^1.0.1",
     "@nuxtjs/seo": "^6.0.1",
-    "@pinia/nuxt": "^1.0.3",
-    "animejs": "^4.5.0",
-    "nuxt": "npm:nuxt-nightly@5.0.0-2610161507-5812474",
-    "pinia": "^4.1.0",
-    "three": "^0.186.1"
+    "@vueuse/core": "^15.1.0",
+    "nuxt": "npm:nuxt-nightly@5.0.0-2610161507-5812474"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "@takumi-rs/core": "^2.16.2",
     "@types/node": "^24.19.0",
-    "@types/three": "^0.186.0",
-    "daisyui": "^5.7.50",
     "playwright": "^1.64.1",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",

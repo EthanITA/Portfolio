@@ -1,43 +1,61 @@
-export type PageSeo = { path: string; title: string; description: string };
+export interface PageSeo {
+  card: string;
+  description: string;
+  isProfile?: boolean;
+  name: string;
+  path: string;
+  title: string;
+}
 
 export const seo = {
   home: {
     path: "/",
-    title: "Marco Dong · AI product engineer",
+    name: "Marco Dong",
+    title: "Marco Dong · AI product engineer in Milan",
     description:
-      "Marco Dong, AI product engineer in Milan. I build AI products end to end: Sidecar, Sage and AI Shell at Cela, and agents at Klarna and Moneyfarm.",
-  },
-  sidecar: {
-    path: "/sidecar",
-    title: "Sidecar",
-    description:
-      "Sidecar is a companion window for Claude Code. Review every change line by line and send comments back into the conversation.",
-  },
-  sage: {
-    path: "/sage",
-    title: "Sage",
-    description:
-      "Sage is a Mac assistant in the notch. Hold a key, say what you want, and it does the steps, asking before anything it can't undo.",
+      "Marco Dong is an AI product engineer in Milan. He makes Sidecar and AI Shell, builds Bastian AI at Moneyfarm, and works on the Klarna app.",
+    card: "I build AI products end to end",
+    isProfile: true,
   },
   shell: {
     path: "/shell",
-    title: "AI Shell",
+    name: "AI Shell",
+    title: "AI Shell: shell commands in plain words",
     description:
-      "AI Shell turns plain words into shell commands, runs the ones that only look, and stops before anything destructive.",
+      "AI Shell turns plain words into shell commands, runs the ones that only look, and stops before anything you can't take back.",
+    card: "Plain words in, a shell command out",
+  },
+  sage: {
+    path: "/sage",
+    name: "Sage",
+    title: "Sage: a voice assistant in the Mac's notch",
+    description:
+      "Sage is a Mac assistant in the notch. Hold a key, say what you want, and it does the steps, asking before anything it can't undo.",
+    card: "Sage, a Mac assistant in the notch",
   },
   how: {
     path: "/how",
-    title: "How I work",
-    description: "How Marco Dong works with AI agents: the rules they work under and the hooks that enforce them.",
+    name: "How I work",
+    title: "How I work with AI agents",
+    description: "How Marco Dong works with AI agents: eight rules they work under, and the way from an ask to a merge.",
+    card: "Eight rules my agents work under",
   },
   about: {
     path: "/about",
+    name: "About",
     title: "About",
-    description: "Marco Dong: computer science in Bologna, an MBA, Deloitte, Indra, Klarna, Moneyfarm and Cela.",
+    description:
+      "Marco Dong studied computer science in Bologna, took an MBA, co-founded LexSA (now Rulen) as CTO, and builds AI products at Moneyfarm, Klarna and Cela.",
+    card: "I don't know what I don't know, so I go and find out",
+    isProfile: true,
   },
   cv: {
     path: "/cv",
-    title: "CV",
-    description: "The CV of Marco Dong, AI product engineer. Agent products, end to end.",
+    name: "CV",
+    title: "CV, AI product engineer",
+    description:
+      "The CV of Marco Dong, AI product engineer in Milan: Moneyfarm, Klarna, Indra and Deloitte, and co-founder and former CTO of LexSA, now Rulen.",
+    card: "AI Product Engineer. Agent products, end to end",
+    isProfile: true,
   },
 } as const satisfies Record<string, PageSeo>;

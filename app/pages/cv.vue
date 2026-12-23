@@ -3,26 +3,23 @@ import { cv } from "~/utils/site/cv";
 import { links } from "~/utils/site/links";
 import { seo } from "~/utils/site/seo";
 
-useSeoMeta({ title: seo.cv.title, description: seo.cv.description });
-defineOgImage("Card", { title: seo.cv.title, sub: cv.headline });
+usePage(seo.cv);
 
 const side = [
   { title: "Selected work", entries: cv.work },
   { title: "Education", entries: cv.education },
 ];
-
 </script>
 
 <template>
-  <div class="page">
-    <div class="tools">
-      <a v-enter.now v-press class="btn btn-primary download" href="/marco-dong-cv.pdf" download>Download PDF</a>
-    </div>
-
+  <div class="page" data-theme="light">
     <article class="sheet">
-      <header v-enter.now="60" class="masthead">
-        <h1 class="name">{{ cv.name }}</h1>
-        <p class="headline">{{ cv.headline }}</p>
+      <header class="masthead">
+        <div class="who">
+          <h1 class="name">{{ cv.name }}</h1>
+          <p class="headline">{{ cv.headline }}</p>
+        </div>
+        <a class="ink-btn ink-btn--primary action download" href="/marco-dong-cv.pdf" download>Download PDF</a>
         <ul class="contact">
           <li>{{ cv.location }}</li>
           <li><SiteEmail reveal /></li>
@@ -32,81 +29,79 @@ const side = [
         </ul>
       </header>
 
-      <p v-enter.now="120" class="profile"><SiteRuns :runs="cv.profile" /></p>
+      <p class="profile"><SiteRuns :runs="cv.profile" /></p>
 
-      <div class="cols">
-        <section v-enter.now="180" class="section" data-area="experience">
+      <div class="columns">
+        <section class="section" data-area="experience">
           <h2 class="heading">Experience</h2>
-          <SiteCvEntry v-for="entry in cv.experience" :key="entry.title + entry.org" :entry="entry" />
+          <SiteCvEntry v-for="entry in cv.experience" :key="entry.title + entry.org" :entry />
         </section>
 
         <div class="side">
-          <section v-for="section in side" :key="section.title" v-enter.now.stagger="240" class="section">
+          <section v-for="section in side" :key="section.title" class="section">
             <h2 class="heading">{{ section.title }}</h2>
-            <SiteCvEntry v-for="entry in section.entries" :key="entry.title + entry.org" :entry="entry" />
+            <SiteCvEntry v-for="entry in section.entries" :key="entry.title + entry.org" :entry />
           </section>
         </div>
 
-        <section v-enter.now="360" class="section" data-area="skills">
+        <section class="section" data-area="skills">
           <h2 class="heading">Skills</h2>
           <dl class="skills">
-            <div v-for="skill in cv.skills" :key="skill.group" class="skill">
-              <dt class="group">{{ skill.group }}</dt>
-              <dd class="items">
-                <SiteCvTags :items="skill.items" />
-              </dd>
+            <div v-for="{ group, items } in cv.skills" :key="group">
+              <dt class="group">{{ group }}</dt>
+              <dd class="items">{{ items.join(", ") }}</dd>
             </div>
           </dl>
         </section>
       </div>
     </article>
+    <SiteFooter class="foot" />
   </div>
 </template>
 
 <style scoped>
 .page {
-  @apply flex flex-col gap-6 px-3 py-8 sm:px-5 sm:pt-12 print:p-0;
-}
-
-.tools {
-  @apply mx-auto flex w-full max-w-200 justify-end print:hidden;
+  @apply bg-ground px-pad pt-[clamp(48px,7vw,104px)] pb-10 text-ink print:bg-transparent print:p-0;
 }
 
 .sheet {
-  @apply surface-raised mx-auto flex w-full max-w-200 flex-col gap-5 p-5 sm:p-10;
-  @apply print:max-w-none print:gap-3 print:rounded-none print:border-0 print:p-0 print:shadow-none;
+  @apply mx-auto flex max-w-300 flex-col gap-14 print:max-w-none print:gap-3;
 }
 
 .masthead {
-  @apply flex flex-col gap-1;
+  @apply flex flex-wrap items-end justify-between gap-x-8 gap-y-8 print:gap-y-1;
 }
 
 .name {
-  @apply m-0 text-4xl font-bold tracking-tight print:text-3xl;
+  @apply text-page print:text-3xl/9 print:tracking-tight;
 }
 
 .headline {
-  @apply typo-heading text-primary;
+  @apply mt-5 text-say text-ink-secondary print:mt-0 print:text-sm/5;
+}
+
+.download {
+  @apply print:hidden;
 }
 
 .contact {
-  @apply typo-mono-meta m-0 mt-2 flex list-none flex-wrap items-center gap-x-4 gap-y-1 p-0 text-muted print:mt-1 print:leading-snug;
+  @apply flex w-full flex-wrap gap-x-7 gap-y-1 text-nav print:gap-x-4 print:text-xs/4.5;
 
   & a {
-    @apply inline-flex min-h-6 items-center text-inherit no-underline print:min-h-0;
+    @apply link inline-block py-1.5 print:py-0 print:no-underline;
   }
 
-  & a:focus-visible {
-    @apply focus-ring;
+  & li {
+    @apply py-1.5 print:py-0 [&:has(a)]:py-0;
   }
 }
 
 .profile {
-  @apply typo-body-md border-t border-border pt-4 text-fg print:typo-caption print:pt-3 print:leading-snug;
+  @apply max-w-200 text-say text-ink-secondary print:max-w-none print:text-xs/4.5;
 }
 
-.cols {
-  @apply grid gap-8 print:gap-x-6 print:gap-y-4;
+.columns {
+  @apply grid gap-x-16 gap-y-14 print:gap-x-6 print:gap-y-4;
   grid-template-areas: "experience" "side" "skills";
 
   @media (width >= 48rem) {
@@ -123,12 +118,12 @@ const side = [
 }
 
 .side {
-  @apply flex flex-col gap-6 print:gap-4;
+  @apply flex flex-col gap-14 print:gap-4;
   grid-area: side;
 }
 
 .section {
-  @apply flex flex-col gap-4 print:gap-2.5;
+  @apply flex flex-col gap-8 border-t border-line-strong pt-5 print:gap-2.5 print:pt-2;
 
   &[data-area="experience"] {
     grid-area: experience;
@@ -140,42 +135,22 @@ const side = [
 }
 
 .heading {
-  @apply typo-eyebrow m-0 flex flex-col gap-1.5 leading-snug text-muted;
-
-  &::after {
-    @apply block h-0.5 w-8 rounded-full bg-primary;
-    content: "";
-  }
-}
-
-.download {
-  @apply min-h-11 px-5;
+  @apply text-name print:text-base/5;
 }
 
 .skills {
-  @apply m-0 flex flex-col gap-2.5 print:grid print:grid-cols-5 print:gap-4;
-}
-
-.skill {
-  @apply flex flex-col gap-1 print:gap-0.5;
+  @apply flex flex-col gap-4 text-nav print:grid print:grid-cols-5 print:gap-4 print:text-xs/4.5;
 }
 
 .group {
-  @apply typo-eyebrow-sm leading-snug text-muted;
+  @apply font-medium;
 }
 
 .items {
-  @apply m-0;
+  @apply text-ink-secondary;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .contact a:hover {
-    @apply text-primary;
-  }
-}
-
-@page {
-  size: A4;
-  margin: 8mm 10mm;
+.foot {
+  @apply mx-auto mt-24 max-w-300;
 }
 </style>
