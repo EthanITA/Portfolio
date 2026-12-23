@@ -27,11 +27,21 @@ const chapters: Chapter[] = [
     when: "2024",
     what: [
       "MBA at Bologna Business School, and Startup Geeks.",
-      "LexSA, an AI assistant for tax professionals, built alone end to end.",
+      "Co-founded LexSA as CTO and built its AI assistant for tax professionals, end to end.",
+      "I left in 2025. It is called Rulen now, and raised €1.8M in 2026.",
     ],
   },
-  { when: "2025", what: ["Software engineer at Klarna."] },
-  { when: "2026", what: ["AI product engineer at Moneyfarm, and Cela, where I build Sidecar and AI Shell."] },
+  {
+    when: "2025",
+    what: ["Software engineer at Klarna, on the app and on a command-line tool its engineers use every day."],
+  },
+  {
+    when: "2026",
+    what: [
+      "AI product engineer at Moneyfarm, on Bastian, the AI its clients ask about their money.",
+      "Cela, where I build Sidecar and AI Shell.",
+    ],
+  },
 ];
 </script>
 
