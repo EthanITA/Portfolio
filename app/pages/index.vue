@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { AgentAvatar } from "@cela/design";
 
-import type { Row } from "~/components/site/rows.vue";
 import { links } from "~/utils/site/links";
 import { seo } from "~/utils/site/seo";
 
@@ -17,18 +16,6 @@ useSchemaOrg([
     author: { "@id": links.identity },
   }),
 ]);
-
-const work: Row[] = [
-  { name: "Klarna", text: ["The app 100 million people open every month"], aside: "Since 2025" },
-  {
-    name: "Moneyfarm",
-    text: ["An AI concierge for clients, and the tests that decide when it ships"],
-    aside: "Since 2026",
-  },
-  { name: "LexSA", text: ["An assistant that answers tax questions for professionals"], aside: "2024–2025" },
-  { name: "Intellectual.AI", text: ["A custom GPT, 200,000 conversations in"], aside: "Since 2023" },
-  { name: "Sage", text: ["A voice assistant in the Mac's notch"], aside: "My own", to: "/sage" },
-];
 </script>
 
 <template>
@@ -64,7 +51,7 @@ const work: Row[] = [
 
     <TrunkStop title="Work">
       <template #mark><SiteMonogram /></template>
-      <SiteRows :rows="work" />
+      <WorkStage />
     </TrunkStop>
 
     <TrunkStop>
