@@ -1,0 +1,53 @@
+<script setup lang="ts">
+import { Composer } from "@cela/design";
+
+import type { Turn } from "~/utils/ask/talk";
+
+const { left } = defineProps<{ left: Turn[] }>();
+const emit = defineEmits<{ ask: [turn: Turn]; write: [question: string] }>();
+</script>
+
+<template>
+  <div class="next">
+    <div v-if="left.length" class="left" role="group" aria-label="Questions">
+      <button
+        v-for="turn in left"
+        :key="turn.id"
+        class="ink-btn ink-btn--secondary action"
+        type="button"
+        :data-space="`ask-${turn.id}`"
+        @click="emit('ask', turn)"
+      >
+        {{ turn.question }}
+      </button>
+    </div>
+    <div data-space="ask-write" data-space-move="carry">
+      <Composer
+        class="own"
+        label="Your question"
+        placeholder="Ask something else"
+        send-tip="Send by email"
+        @send="emit('write', $event)"
+      />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.next {
+  @apply ml-[calc(var(--spacing-mark)+var(--spacing-gap))] flex flex-col gap-6;
+}
+
+.left {
+  @apply flex flex-wrap justify-end gap-3;
+}
+
+/* Safari zooms the page into a field whose words are under 16 px. */
+.own {
+  @apply max-w-none;
+
+  & :deep(.ink-composer__input) {
+    @apply field-sizing-content text-base;
+  }
+}
+</style>

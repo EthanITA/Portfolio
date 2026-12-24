@@ -1,0 +1,58 @@
+<script setup lang="ts">
+import { AgentAvatar } from "@cela/design";
+
+import type { Bubble } from "~/utils/ask/talk";
+
+const { bubble } = defineProps<{ bubble: Bubble }>();
+</script>
+
+<template>
+  <div class="bubble" :data-kind="bubble.kind">
+    <p v-if="bubble.kind === 'text'">{{ bubble.text }}</p>
+    <WorkDrops v-else-if="bubble.kind === 'picture'" :picture="bubble.picture" />
+    <template v-else-if="bubble.kind === 'faces'">
+      <AgentAvatar v-for="name in bubble.names" :key="name" :name :size="48" state="working" />
+    </template>
+    <NuxtLink v-else-if="bubble.kind === 'link'" class="ink-btn ink-btn--secondary action" :to="bubble.to">
+      {{ bubble.label }}
+    </NuxtLink>
+    <SiteEmail v-else class="ink-btn ink-btn--primary action" :reveal="bubble.isAddress" />
+  </div>
+</template>
+
+<style scoped>
+.bubble {
+  @apply max-w-155 rounded-xl bg-surface-raised px-6 py-4 text-say text-ink max-md:px-5 max-md:py-3.5;
+
+  &[data-kind="email"],
+  &[data-kind="link"] {
+    @apply bg-transparent p-0;
+  }
+
+  &[data-kind="faces"] {
+    @apply flex flex-wrap gap-4;
+  }
+
+  &[data-kind="picture"] {
+    @apply w-64;
+  }
+}
+
+/* A face is drawn by a script, so a browser without them gets no empty bubble. */
+:root:not([data-motion]) .bubble[data-kind="faces"] {
+  @apply hidden;
+}
+
+@media screen {
+  :root[data-motion="on"] .bubble {
+    transition:
+      translate var(--duration-arrive) var(--ease-out),
+      opacity var(--duration-arrive) var(--ease-out);
+    transition-delay: calc(80ms + var(--order) * 110ms);
+  }
+
+  :root[data-motion="on"] [data-landed="false"] .bubble {
+    @apply translate-y-4.5 opacity-0;
+  }
+}
+</style>

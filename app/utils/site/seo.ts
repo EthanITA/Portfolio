@@ -43,10 +43,10 @@ export const seo = {
   about: {
     path: "/about",
     name: "About",
-    title: "About",
+    title: "About, and how to hire me",
     description:
-      "Marco Dong studied computer science in Bologna, took an MBA, co-founded LexSA (now Rulen) as CTO, and builds AI products at Moneyfarm, Klarna and Cela.",
-    card: "I don't know what I don't know, so I go and find out",
+      "Marco Dong is an engineer in Milan who builds web apps with a team of AI agents, for clients too. Ask who he is, how he works and what he has done.",
+    card: "Ask me anything",
     isProfile: true,
   },
   cv: {
