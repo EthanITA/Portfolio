@@ -7,9 +7,8 @@
 @font-face { font-family: "Geist Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/GeistMono-400.woff2") format("woff2"); }
 @font-face { font-family: "Geist Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/GeistMono-500.woff2") format("woff2"); }
 
-/* The page stands on Ink's raised surface, because its canvas is pure black or white and here it would fill the screen. */
 @theme inline {
-  --color-ground: var(--surface-raised);
+  --color-ground: var(--canvas);
 }
 
 @theme {
