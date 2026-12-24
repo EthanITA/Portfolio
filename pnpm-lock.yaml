@@ -13,7 +13,7 @@ importers:
     dependencies:
       '@cela/design':
         specifier: github:cela-sage/design
-        version: https://codeload.github.com/cela-sage/design/tar.gz/30e6b04248fde6d876a99b1a1b023a416a788a70(vue@3.5.44(typescript@6.0.3))
+        version: https://codeload.github.com/cela-sage/design/tar.gz/ecc64e6042bc57ca40d752918ee94c9bd24ed6e9(vue@3.5.44(typescript@6.0.3))
       '@nuxtjs/seo':
         specifier: ^6.0.1
         version: 6.0.1(c30722af60d11fc285a100ac8e624894)
@@ -23,6 +23,9 @@ importers:
       nuxt:
         specifier: npm:nuxt-nightly@5.0.0-2610161507-5812474
         version: nuxt-nightly@5.0.0-2610161507-5812474(@oxc-project/types@0.154.0)(@types/node@24.19.2)(@vitejs/devtools-kit@0.7.6(@devframes/agentic@1.2.5(crossws@0.4.15(srvx@1.0.5))(devframe@1.2.5)(ocache@0.3.0))(cac@7.1.0)(crossws@0.4.15(srvx@1.0.5))(ocache@0.3.0)(srvx@1.0.5)(vite@8.3.4))(@vitejs/devtools@0.7.6)(@vue/compiler-sfc@3.5.44)(acorn@8.19.0)(confbox@0.3.1)(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nuxt-nightly@5.0.0-2610161507-5812474)(oxc-parser@0.153.0)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.44(typescript@6.0.3)))(rolldown@1.2.14)(tsx@4.23.15)(typescript@6.0.3)(vite@8.3.4)(vue-tsc@3.3.13(typescript@6.0.3))(yaml@2.9.1)
+      range-parser:
+        specifier: ^2.0.0
+        version: 2.0.0
     devDependencies:
       '@tailwindcss/vite':
         specifier: ^4.3.3
@@ -100,8 +103,8 @@ packages:
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
 
-  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/30e6b04248fde6d876a99b1a1b023a416a788a70':
-    resolution: {gitHosted: true, integrity: sha512-cmGPlmgb/2D+WkByX9YzosGtK4PT4JUOpKiXSw5PfEwTlTQnqUDIt4pp4tkj9vpc9il1J8iGQIl+A/IY+/ccNw==, tarball: https://codeload.github.com/cela-sage/design/tar.gz/30e6b04248fde6d876a99b1a1b023a416a788a70}
+  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/ecc64e6042bc57ca40d752918ee94c9bd24ed6e9':
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/cela-sage/design/tar.gz/ecc64e6042bc57ca40d752918ee94c9bd24ed6e9}
     version: 1.0.0
     peerDependencies:
       monaco-editor: ^0.57.0
@@ -2128,6 +2131,10 @@ packages:
   radix3@1.1.2:
     resolution: {integrity: sha512-b484I/7b8rDEdSDKckSSBA8knMpcdsXudlE/LNL639wFoHKwLbEkQFZHWEYwDC0wa0FKUcCY+GAF73Z7wxNVFA==}
 
+  range-parser@2.0.0:
+    resolution: {integrity: sha512-oo1OWPM+Kr0RNsLxydqNnFjO1FJMBCK5Pv4zbtUVP5eqESF7mbhFFWkbq1Y2hoR2tQnRtB8XUhm98nJ2AXnvZg==}
+    engines: {node: '>=22'}
+
   rc9@3.1.0:
     resolution: {integrity: sha512-ufjkNVzbRHKcCOmTahZkmVsyc3W+MSk3jY03m+a7tGHkIsdVMG9l10/3HvFbWkkKzY5VFp3pkRsIo/UYgmFL7Q==}
 
@@ -2634,7 +2641,7 @@ snapshots:
       fontkitten: 1.0.3
     optional: true
 
-  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/30e6b04248fde6d876a99b1a1b023a416a788a70(vue@3.5.44(typescript@6.0.3))':
+  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/ecc64e6042bc57ca40d752918ee94c9bd24ed6e9(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       vue: 3.5.44(typescript@6.0.3)
 
@@ -4949,6 +4956,8 @@ snapshots:
   quansync@0.2.11: {}
 
   radix3@1.1.2: {}
+
+  range-parser@2.0.0: {}
 
   rc9@3.1.0:
     dependencies:

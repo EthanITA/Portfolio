@@ -1,0 +1,24 @@
+@import "@cela/design/css/tokens";
+
+.film,
+.film > .paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.film {
+  background: var(--canvas);
+}
+
+/* Ink on paper: the last scene is drawn by the same engine with its colour turned around. */
+.film > .paper {
+  --ink: var(--on-invert);
+}
+
+.film svg.ink-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
