@@ -1,8 +1,8 @@
 <script setup lang="ts">
-const { near = false } = defineProps<{ near?: boolean }>();
+const { isEager = false, near = false } = defineProps<{ isEager?: boolean; near?: boolean }>();
 
 const stops = useTemplateRef<HTMLElement>("stops");
-useTrunk(stops);
+useTrunk(stops, { isEager });
 </script>
 
 <template>

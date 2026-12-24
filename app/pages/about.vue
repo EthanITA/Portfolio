@@ -1,67 +1,26 @@
 <script setup lang="ts">
 import { seo } from "~/utils/site/seo";
 
-interface Chapter {
-  what: string[];
-  when: string;
-}
-
 usePage(seo.about);
 
-const chapters: Chapter[] = [
-  { when: "High school", what: ["Built a small humanoid robot driven from a smartphone, for my diploma."] },
-  { when: "2017", what: ["Computer science at the University of Bologna."] },
-  {
-    when: "2021",
-    what: ["Salesforce consultant at Deloitte Digital. I led the rollout of Receptionist 2.0 across client branches."],
-  },
-  { when: "2022", what: ["Started freelancing. Seven engagements since, each run from the first call to the invoice."] },
-  {
-    when: "2023",
-    what: [
-      "Full stack engineer on Onesait Platform at Indra, a B2B product for Italian energy companies.",
-      "Twilight, a demand test with paid ads: 979 visitors and 113 leads.",
-    ],
-  },
-  {
-    when: "2024",
-    what: [
-      "MBA at Bologna Business School, and Startup Geeks.",
-      "Co-founded LexSA as CTO and built its AI assistant for tax professionals, end to end.",
-      "I left in 2025. It is called Rulen now, and raised €1.8M in 2026.",
-    ],
-  },
-  {
-    when: "2025",
-    what: ["Software engineer at Klarna, on the app and on a command-line tool its engineers use every day."],
-  },
-  {
-    when: "2026",
-    what: [
-      "AI product engineer at Moneyfarm, on Bastian, the AI its clients ask about their money.",
-      "Cela, where I build Sidecar and AI Shell.",
-    ],
-  },
-];
+const { ask, isWriting, left, shown, stop, write } = useTalk();
 </script>
 
 <template>
-  <TrunkLine near>
+  <TrunkLine is-eager near>
     <template #title>
-      <TrunkTitle text="I don't know what I don't know, so I go and find out">
-        I studied computer science in Bologna and later took an MBA, because I want to build a business and not only the
-        software inside it. Based in Milan, Italian native, English at work.
-      </TrunkTitle>
+      <TrunkTitle text="Ask me anything">Pick a question, or type your own and an AI answers for me.</TrunkTitle>
     </template>
 
-    <TrunkStop v-for="{ what, when } in chapters" :key="when" :title="when">
-      <p v-for="line in what" :key="line" class="what">{{ line }}</p>
-    </TrunkStop>
+    <AskTurn v-for="turn in shown" :key="turn.id" class="turn" :turn />
+    <AskNext class="next" :is-writing :left @ask="ask" @stop="stop" @write="write" />
   </TrunkLine>
 </template>
 
 <style scoped>
-.what {
-  @apply max-w-155 text-say text-ink-secondary;
+/* Until the app takes over, the page shows how it opens; a browser without scripts keeps every answer and nothing to press. */
+:root[data-motion]:not([data-ready]) .turn ~ .turn,
+:root:not([data-motion]) .next {
+  @apply hidden;
 }
 </style>

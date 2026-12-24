@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { emailParts } from "~/utils/site/links";
 
-const { reveal = false } = defineProps<{ reveal?: boolean }>();
+const { question, reveal = false } = defineProps<{ question?: string; reveal?: boolean }>();
 
 const address = ref<string>();
+const href = computed(() => {
+  const words = question && `?subject=${encodeURIComponent("A question from madong.me")}&body=${encodeURIComponent(question)}`;
+  return `mailto:${address.value}${words ?? ""}`;
+});
 
 // Joined only in the browser, so the address never appears in the prerendered HTML or the .md twins.
 onMounted(() => {
@@ -12,6 +16,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <a v-if="address" :href="`mailto:${address}`">{{ reveal ? address : "Email" }}</a>
-  <span v-else>Email</span>
+  <a v-if="address" :href><slot>{{ reveal ? address : "Email" }}</slot></a>
+  <span v-else><slot>Email</slot></span>
 </template>

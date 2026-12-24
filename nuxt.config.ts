@@ -47,6 +47,7 @@ export default defineNuxtConfig({
       notes: [
         "I build AI products end to end. Agents write a lot of my code, and nothing goes out under my name that I can't explain.",
         "Software engineer at Klarna, AI product engineer at Moneyfarm, and the maker of Sidecar and AI Shell.",
+        "I take on freelance work: web apps, built with a team of AI agents that I run in Sidecar.",
         `Work:\n\n${jobs}`,
       ].join("\n\n"),
       pages: false,
