@@ -20,22 +20,29 @@ interface Trunk {
 
 const TrunkScope: InjectionKey<Trunk> = Symbol("trunk");
 
+// The first animation brings the full stop in; the second is Ink's way out, set for a day later, so it never finishes.
+const untilSwollen = async (stop?: HTMLElement): Promise<void> => {
+  const [swell] = stop?.getAnimations() ?? [];
+  await swell?.finished;
+};
+
 const useTrunkScope = (): Trunk => {
   const trunk = inject(TrunkScope);
   if (!trunk) throw new Error("This part of the trunk needs a <TrunkLine> around it.");
   return trunk;
 };
 
-export const useTrunk = (root: Target): void => {
+export const useTrunk = (root: Target, { isEager = false }: { isEager?: boolean } = {}): void => {
   const isOn = useMotion();
   const course = shallowRef<Fall.Course>();
   const fall = shallowRef<Fall>();
   const origin = shallowRef<HTMLElement>();
   const stations = new Set<Station>();
+  let isWaiting = isEager;
   provide(TrunkScope, { course, fall, origin, stations });
 
   const measure = (): void => {
-    if (!isOn.value || !root.value || !origin.value) return;
+    if (isWaiting || !isOn.value || !root.value || !origin.value) return;
     const base = root.value.getBoundingClientRect();
     const within = (element: HTMLElement): Fall.Spot => {
       const { height, left, top, width } = element.getBoundingClientRect();
@@ -65,7 +72,7 @@ export const useTrunk = (root: Target): void => {
       const before = fall.value ?? Fall.start(course.value);
       const seconds = clamp(delta, 4, 50) / 1000;
       const seen = scrollY - course.value.top;
-      const now = Fall.next(before, { course: course.value, height: innerHeight, seconds, seen });
+      const now = Fall.next(before, { course: course.value, height: innerHeight, isEager, seconds, seen });
       fall.value = now;
       for (const station of stations) station.hasLanded.value ||= now.head > station.at - 4;
       if (now.head === before.head && now.speed === before.speed && now.flood === before.flood) pause();
@@ -84,6 +91,8 @@ export const useTrunk = (root: Target): void => {
   watch(isOn, async (now) => {
     if (!now) return;
     await document.fonts.ready;
+    if (isEager) await untilSwollen(origin.value);
+    isWaiting = false;
     wake();
   });
 };

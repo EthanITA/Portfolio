@@ -15,9 +15,9 @@ const ease = (from: number, to: number, share: number, settled: number): number 
   Math.abs(to - from) < settled ? to : from + (to - from) * share;
 
 // The drop only ever falls, so scrolling back up leaves the line it has drawn; the flood is the one thing that runs back.
-const next = (fall: Fall, { course, height, seconds, seen }: Fall.Look): Fall => {
-  if (seen < 6 && !fall.far) return start(course);
-  const far = Math.max(fall.far, seen + height * 0.64);
+const next = (fall: Fall, { course, height, isEager, seconds, seen }: Fall.Look): Fall => {
+  if (seen < 6 && !fall.far && !isEager) return start(course);
+  const far = Math.max(fall.far, seen + height * 0.64, isEager ? course.first : 0);
   const goal = clamp(far, course.from.y, course.end);
   const from = Math.min(goal, Math.max(fall.head, seen + height * 0.2));
   const head = ease(from, goal, 1 - Math.exp(-seconds * 5.5), 0.3);
@@ -85,6 +85,7 @@ export namespace Fall {
   export interface Look {
     course: Course;
     height: number;
+    isEager?: boolean;
     seconds: number;
     seen: number;
   }
