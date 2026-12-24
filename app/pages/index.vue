@@ -23,6 +23,7 @@ useSchemaOrg([
     <template #title>
       <TrunkTitle size="hero" text="I build AI products end to end">
         Software engineer at Klarna, AI product engineer at Moneyfarm, and the maker of Sidecar and AI Shell.
+        <template #after><SiteFilm /></template>
       </TrunkTitle>
     </template>
 

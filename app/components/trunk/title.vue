@@ -35,9 +35,10 @@ const swell = Cues.style(cues.at(-1) ?? {});
         />
       </span>
     </h1>
-    <p class="lead">
-      <slot />
-    </p>
+    <div class="lead">
+      <p><slot /></p>
+      <slot name="after" />
+    </div>
   </div>
 </template>
 
