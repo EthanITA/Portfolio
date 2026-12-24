@@ -1,12 +1,5 @@
 <script setup lang="ts">
-import type { Run } from "~/utils/site/text";
-
-export interface Row {
-  aside?: string;
-  name: string;
-  text: Run[];
-  to?: string;
-}
+import type { Row } from "~/utils/site/text";
 
 const { rows } = defineProps<{ rows: Row[] }>();
 </script>
