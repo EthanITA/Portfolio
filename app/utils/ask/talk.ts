@@ -85,8 +85,8 @@ const paragraphs = (words: string): Bubble[] =>
 // While Haiku is still writing, the last name can be cut short, as in "[rob", so it waits for its bracket.
 const parse = (words: string): Bubble[] =>
   words
-    .replace(/\[\w*$/, "")
-    .split(/\[(\w+)\]/)
+    .replace(/\[[^\]]*$/, "")
+    .split(/\[([^\]]*)\]/)
     .flatMap((part, index) => (index % 2 ? (shows[part]?.bubble ?? []) : paragraphs(part)));
 
 export const bubblesOf = ({ state, words }: Turn): Bubble[] => {
