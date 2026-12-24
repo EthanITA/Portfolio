@@ -2,6 +2,12 @@
 import { bubblesOf, type Turn } from "~/utils/ask/talk";
 
 const { isLast = false, turn } = defineProps<{ isLast?: boolean; turn: Turn }>();
+const route = useRoute();
+
+// A link to the page someone is already on would do nothing.
+const bubbles = computed(() =>
+  bubblesOf(turn, isLast).filter((bubble) => bubble.kind !== "link" || bubble.to !== route.path),
+);
 </script>
 
 <template>
@@ -9,7 +15,7 @@ const { isLast = false, turn } = defineProps<{ isLast?: boolean; turn: Turn }>()
     <p class="question" :data-space="`ask-${turn.question.id}`">{{ turn.question.text }}</p>
     <div class="answer" aria-live="polite">
       <AskBubble
-        v-for="(bubble, order) in bubblesOf(turn, isLast)"
+        v-for="(bubble, order) in bubbles"
         :key="order"
         :bubble
         is-plain
