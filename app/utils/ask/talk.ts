@@ -40,19 +40,34 @@ export const questions: Question[] = [
 
 /** What Haiku can show in an answer, by writing its name in square brackets. */
 export const shows: Partial<Record<string, Show>> = {
-  cv: { bubble: { kind: "link", label: "See my CV", to: "/cv" }, what: "a link to Marco's CV, for an answer about past jobs or studies" },
-  kana: { bubble: { kind: "picture", picture: Picture.kana }, what: "a picture of a Japanese letter, for an answer about learning Japanese" },
+  cv: {
+    bubble: { kind: "link", label: "See my CV", to: "/cv" },
+    what: "a link to Marco's CV, for an answer about past jobs or studies",
+  },
+  kana: {
+    bubble: { kind: "picture", picture: Picture.kana },
+    what: "a picture of a Japanese letter, for an answer about learning Japanese",
+  },
   robot: {
     bubble: { kind: "picture", picture: Picture.robot },
     what: "a picture of the robot Marco built in high school, for an answer that mentions it",
   },
-  rulen: { bubble: { kind: "link", label: "See Rulen", to: links.rulen }, what: "a link to Rulen, for an answer about LexSA or Rulen" },
+  rulen: {
+    bubble: { kind: "link", label: "See Rulen", to: links.rulen },
+    what: "a link to Rulen, for an answer about LexSA or Rulen",
+  },
   rules: {
     bubble: { kind: "link", label: "The rules they work under", to: "/how" },
     what: "a link to the rules Marco's agents work under, for an answer about quality or about how the agents work",
   },
-  shell: { bubble: { kind: "link", label: "See AI Shell", to: "/shell" }, what: "a link to AI Shell, for an answer about it" },
-  sidecar: { bubble: { kind: "link", label: "See Sidecar", to: links.sidecar }, what: "a link to Sidecar, for an answer about it" },
+  shell: {
+    bubble: { kind: "link", label: "See AI Shell", to: "/shell" },
+    what: "a link to AI Shell, for an answer about it",
+  },
+  sidecar: {
+    bubble: { kind: "link", label: "See Sidecar", to: links.sidecar },
+    what: "a link to Sidecar, for an answer about it",
+  },
   team: {
     bubble: { kind: "faces", names: ["Nova", "Pike", "Esme", "Wren", "Ada", "Odin"] },
     what: "the faces of the AI agents that build with Marco, for an answer about hiring Marco or about working alone",
