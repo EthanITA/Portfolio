@@ -17,7 +17,8 @@
     "@cela/design": "github:cela-sage/design",
     "@nuxtjs/seo": "^6.0.1",
     "@vueuse/core": "^15.1.0",
-    "nuxt": "npm:nuxt-nightly@5.0.0-2610161507-5812474"
+    "nuxt": "npm:nuxt-nightly@5.0.0-2610161507-5812474",
+    "range-parser": "^2.0.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
