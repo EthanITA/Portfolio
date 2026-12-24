@@ -3,7 +3,7 @@ import { seo } from "~/utils/site/seo";
 
 usePage(seo.about);
 
-const { ask, isWriting, left, shown, stop, write } = useTalk();
+const { ask, isWriting, left, said, stop } = useTalk();
 </script>
 
 <template>
@@ -12,15 +12,29 @@ const { ask, isWriting, left, shown, stop, write } = useTalk();
       <TrunkTitle text="Ask me anything">Pick a question, or type your own and an AI answers for me.</TrunkTitle>
     </template>
 
-    <AskTurn v-for="turn in shown" :key="turn.id" class="turn" :turn />
-    <AskNext class="next" :is-writing :left @ask="ask" @stop="stop" @write="write" />
+    <AskTurn
+      v-for="(turn, index) in said"
+      :key="turn.question.id"
+      class="turn"
+      :is-last="index === said.length - 1"
+      :turn
+    />
+    <AskNext class="next" :is-writing :left @ask="ask" @stop="stop" />
+    <p class="unanswered">
+      The AI needs JavaScript to answer. <NuxtLink class="link" to="/cv">My CV</NuxtLink> has the facts.
+    </p>
   </TrunkLine>
 </template>
 
 <style scoped>
-/* Until the app takes over, the page shows how it opens; a browser without scripts keeps every answer and nothing to press. */
-:root[data-motion]:not([data-ready]) .turn ~ .turn,
+/* Without scripts nobody can ask, and nothing would answer. */
+:root[data-motion] .unanswered,
+:root:not([data-motion]) .turn,
 :root:not([data-motion]) .next {
   @apply hidden;
+}
+
+.unanswered {
+  @apply text-say text-ink-secondary;
 }
 </style>

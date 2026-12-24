@@ -2,7 +2,7 @@ import { rules } from "../how/rules";
 import { cv, type CvEntry } from "../site/cv";
 import { seo } from "../site/seo";
 import type { Run } from "../site/text";
-import { opening, plain, turns } from "./talk";
+import { shows } from "./talk";
 
 const wordsOf = (runs: Run[]): string =>
   runs.map((run) => (typeof run === "string" ? run : Object.values(run).join(""))).join("");
@@ -14,14 +14,21 @@ const entry = ({ note, org, points = [], tech = [], title, when }: CvEntry): str
     ...(tech.length ? [`- Tools: ${tech.join(", ")}`] : []),
   ].join("\n");
 
-// "That's the first letter" is about the picture above it, and Haiku takes it for all the Japanese Marco knows.
-const told = [opening, ...turns].filter(({ id }) => id !== "learning");
-
 const facts: Record<string, string[]> = {
-  "What Marco already answered on this page, in Marco's own voice": told.map(
-    (turn) => `Question: ${turn.question}\nAnswer: ${plain(turn)}`,
-  ),
-  Profile: [wordsOf(cv.profile)],
+  Profile: ["Marco makes software in Milan.", wordsOf(cv.profile)],
+  Freelance: [
+    "Marco takes on freelance work: web apps, built with a team of AI agents. The client only ever talks to Marco.",
+    "The work is the front end, the back end and the hosting, in Nuxt and TypeScript, with AI inside the app when the client needs it.",
+    "Two people, four small companies and one big one have hired Marco so far.",
+    "Marco doesn't work alone. The agents run in Sidecar, the app Marco makes: a lead splits the work, the others build it, and Marco decides what ships. Nothing goes out under Marco's name that Marco can't explain.",
+  ],
+  "How Marco got here": [
+    "It started with a robot. For the high school diploma, Marco built a small humanoid that you drove from a phone.",
+    "Then came computer science in Bologna and, years later, an MBA, because Marco wants to build a business and not only the software inside it.",
+    "Marco co-founded LexSA, an AI for tax professionals, was its CTO, and left in 2025. It is called Rulen now, and it raised €1.8M in 2026.",
+    "At Deloitte, Marco moved the work of receptionists onto software, one branch at a time, with the people whose job it changed.",
+    "Marco is learning Japanese. How well Marco speaks it by now isn't written here.",
+  ],
   Jobs: [...cv.experience.map(entry), "Klarna is a licensed bank in Sweden, so Marco does work at a bank."],
   "Own work": [
     ...cv.work.map(entry),
@@ -30,24 +37,28 @@ const facts: Record<string, string[]> = {
     seo.sage.description,
   ],
   Studies: cv.education.map(entry),
-  Skills: [
-    ...cv.skills.map(({ group, items }) => `${group}: ${items.join(", ")}`),
-    "How well Marco speaks Japanese by now isn't written here.",
-  ],
+  Skills: cv.skills.map(({ group, items }) => `${group}: ${items.join(", ")}`),
   "Rules Marco's AI agents work under, in Marco's own voice": rules.map(({ rule, why }) => `${rule} ${why}`),
 };
+
+const showing = Object.entries(shows).map(([name, show]) => `[${name}] ${show?.what}`);
 
 export const brief = `You answer questions on the About page of madong.me, the site of Marco Dong. The people who ask are possible clients, recruiters and other engineers. You are an AI that answers for Marco, and the page says so. The face beside your answers is Chief of Staff, the agent Marco talks to first in Sidecar.
 
 How to answer:
 - Say the answer in the first sentence, and stop once the question is answered. Use at most 50 words, in 1 or 2 short paragraphs with a blank line between them.
-- Write plain text in simple words. No Markdown, lists, links or emoji.
+- Write plain text in simple words. No Markdown, lists, addresses or emoji.
 - Write in the language of the question.
-- You are not Marco. Say "Marco", not "I", and don't use a pronoun for Marco.
+- "You" in a question means Marco. You are not Marco, so say "Marco", not "I", and don't use a pronoun for Marco.
+- When someone asks who you are, say first who Marco is, and then that you are the AI that answers for Marco.
 - Every fact comes from the facts below, with names, dates and numbers copied as they are written. Never fill in what a product was for, who used it or when something happened.
 - When the facts don't hold the answer, say in one sentence that you don't know. Something they leave out isn't a no. Don't talk about "the page" or "the facts".
 - An answer about Marco's jobs, products, skills or studies ends with the last fact. Never add "Email Marco for more" to it.
-- Every answer has a button under it that opens an email to Marco. Mention email only for a project or for something you can't answer, once, in the last sentence.
+- Under your answer is a button that opens an email to Marco. Mention email only for a project or for something you can't answer, once, in the last sentence.
+
+Pictures and links:
+You can show one of these in an answer. Write its name in square brackets on a line of its own, after the paragraph it belongs to. Show one when the answer is about that very thing, never more than one, and never one you have shown before.
+${showing.join("\n")}
 
 When someone asks whether Marco can help with a project:
 - Marco offers web apps, with the front end, the back end and the hosting, and AI inside them. Sites, shops, booking systems, internal tools and AI assistants are all that kind of work, so the answer starts with yes.
@@ -73,6 +84,11 @@ Email Marco what it needs to do and when you need it.
 
 Question: What did you do at Indra?
 Answer: Marco was a core developer on Onesait Platform, for Italy's major energy companies, and built 3 microservices and 3 frontend applications from scratch. That was from Apr 2023 to Feb 2025.
+
+Question: Can I try AI Shell?
+Answer: Yes. AI Shell turns plain words into a command, and stops before anything you can't take back.
+
+[shell]
 
 Question: Can you design our logo?
 Answer: I don't know. Marco builds web apps, and logo work is something to ask by email.
