@@ -126,7 +126,7 @@ html:not([data-motion="on"]) .ink-cue {
   animation: none;
 }
 
-/* Between pages the header stays put and the full stop travels, both solid, while the words around them cross over. */
+/* Between pages the header and the prompt stay put and the full stop travels, while the words cross over. */
 ::view-transition-group(drop) {
   animation-duration: var(--duration-travel);
   animation-timing-function: var(--ease-in-out);
@@ -137,11 +137,13 @@ html:not([data-motion="on"]) .ink-cue {
 }
 
 ::view-transition-old(header),
+::view-transition-old(dock),
 ::view-transition-old(drop) {
   display: none;
 }
 
 ::view-transition-new(header),
+::view-transition-new(dock),
 ::view-transition-new(drop) {
   animation: none;
 }

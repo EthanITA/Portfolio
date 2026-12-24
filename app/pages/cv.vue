@@ -61,7 +61,7 @@ const side = [
 
 <style scoped>
 .page {
-  @apply bg-ground px-pad pt-[clamp(48px,7vw,104px)] pb-10 text-ink print:bg-transparent print:p-0;
+  @apply bg-ground px-pad pt-[clamp(48px,7vw,104px)] pb-26 text-ink print:bg-transparent print:p-0;
 }
 
 .sheet {

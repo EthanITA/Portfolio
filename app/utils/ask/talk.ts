@@ -1,5 +1,6 @@
 import { links } from "../site/links";
 import { Picture } from "../work/picture";
+import { opening, type Question } from "./questions";
 
 export type Bubble =
   | { kind: "email"; question?: string }
@@ -8,12 +9,6 @@ export type Bubble =
   | { kind: "picture"; picture: Picture }
   | { kind: "text"; text: string }
   | { kind: "waiting" };
-
-export interface Question {
-  id: string;
-  isTyped?: boolean;
-  text: string;
-}
 
 export interface Turn {
   question: Question;
@@ -25,18 +20,6 @@ interface Show {
   bubble: Bubble;
   what: string;
 }
-
-export const opening: Question = { id: "who", text: "Who are you?" };
-
-export const questions: Question[] = [
-  opening,
-  { id: "hire", text: "Can I hire you?" },
-  { id: "alone", text: "Do you work alone?" },
-  { id: "start", text: "How did you get into this?" },
-  { id: "startup", text: "What happened to your startup?" },
-  { id: "before", text: "Where did you work before?" },
-  { id: "learning", text: "What are you learning?" },
-];
 
 /** What Haiku can show in an answer, by writing its name in square brackets. */
 export const shows: Partial<Record<string, Show>> = {
@@ -59,6 +42,10 @@ export const shows: Partial<Record<string, Show>> = {
   rules: {
     bubble: { kind: "link", label: "The rules they work under", to: "/how" },
     what: "a link to the rules Marco's agents work under, for an answer about quality or about how the agents work",
+  },
+  sage: {
+    bubble: { kind: "link", label: "See Sage", to: "/sage" },
+    what: "a link to Sage, for an answer about it",
   },
   shell: {
     bubble: { kind: "link", label: "See AI Shell", to: "/shell" },
@@ -89,7 +76,12 @@ const parse = (words: string): Bubble[] =>
     .split(/\[([^\]]*)\]/)
     .flatMap((part, index) => (index % 2 ? (shows[part]?.bubble ?? []) : paragraphs(part)));
 
-export const bubblesOf = ({ state, words }: Turn): Bubble[] => {
+const emailOf = ({ id, isTyped, text }: Question): Bubble[] =>
+  id === opening.id ? [] : [{ kind: "email", question: isTyped ? text : undefined }];
+
+/** What an answer shows. Only the last one in a talk offers an email, so there is one button for it at a time. */
+export const bubblesOf = ({ question, state, words }: Turn, isLast: boolean): Bubble[] => {
   if (state === "thinking") return [{ kind: "waiting" }];
-  return parse(state === "error" ? `${words}\n\n${NO_ANSWER}` : words);
+  const email = isLast && state !== "working" ? emailOf(question) : [];
+  return [...parse(state === "error" ? `${words}\n\n${NO_ANSWER}` : words), ...email];
 };

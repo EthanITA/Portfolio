@@ -4,6 +4,7 @@
   <main id="content" class="main" tabindex="-1">
     <slot />
   </main>
+  <ClientOnly><AskDock /></ClientOnly>
 </template>
 
 <style scoped>

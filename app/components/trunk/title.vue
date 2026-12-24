@@ -47,7 +47,7 @@ const swell = Cues.style(cues.at(-1) ?? {});
   @apply flex flex-col justify-end px-pad;
 
   &[data-size="hero"] {
-    @apply pb-[clamp(72px,11vw,150px)];
+    @apply pb-[clamp(112px,11vw,150px)];
     min-height: min(100svh - 88px, 800px);
   }
 

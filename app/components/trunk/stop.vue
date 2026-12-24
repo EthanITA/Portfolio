@@ -1,12 +1,14 @@
 <script setup lang="ts">
-const { say, title } = defineProps<{ say?: string; title?: string }>();
+import type { TopicName } from "~/utils/ask/topics";
+
+const { say, title, topic } = defineProps<{ say?: string; title?: string; topic?: TopicName }>();
 
 const mark = useTemplateRef<HTMLElement>("mark");
 const hasLanded = useStation(mark);
 </script>
 
 <template>
-  <section class="stop" :data-landed="hasLanded">
+  <section class="stop" :data-landed="hasLanded" :data-topic="topic">
     <div ref="mark" class="cell">
       <div class="mark">
         <slot name="mark"><span class="dot" /></slot>

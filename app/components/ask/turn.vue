@@ -1,18 +1,11 @@
 <script setup lang="ts">
 import { AgentAvatar } from "@cela/design";
 
-import { type Bubble, bubblesOf, opening, type Turn } from "~/utils/ask/talk";
+import { bubblesOf, type Turn } from "~/utils/ask/talk";
 import { chief } from "~/utils/site/chief";
 
 const { isLast = false, turn } = defineProps<{ isLast?: boolean; turn: Turn }>();
 const isWriting = computed(() => turn.state === "thinking" || turn.state === "working");
-
-const email = computed((): Bubble[] => {
-  const { id, isTyped, text } = turn.question;
-  if (!isLast || isWriting.value || id === opening.id) return [];
-  return [{ kind: "email", question: isTyped ? text : undefined }];
-});
-const bubbles = computed(() => [...bubblesOf(turn), ...email.value]);
 </script>
 
 <template>
@@ -26,7 +19,12 @@ const bubbles = computed(() => [...bubblesOf(turn), ...email.value]);
       </template>
       <div class="answer" :aria-busy="isWriting" aria-live="polite">
         <p class="author">An AI answers for me</p>
-        <AskBubble v-for="(bubble, order) in bubbles" :key="order" :bubble :style="{ '--order': order }" />
+        <AskBubble
+          v-for="(bubble, order) in bubblesOf(turn, isLast)"
+          :key="order"
+          :bubble
+          :style="{ '--order': order }"
+        />
       </div>
     </TrunkStop>
   </div>
