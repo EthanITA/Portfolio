@@ -16,8 +16,9 @@ const height = computed(() => course.value && `${course.value.end - course.value
 </template>
 
 <style scoped>
+/* It hangs from the bottom, so a page that grows would scroll along with it if the browser anchored to it. */
 .spine {
-  @apply absolute bottom-0 -z-1 w-0.5 origin-top bg-line-strong print:hidden;
+  @apply absolute bottom-0 -z-1 w-0.5 origin-top bg-line-strong [overflow-anchor:none] print:hidden;
   height: var(--height, calc(100% - var(--spacing-mark) / 2));
   left: calc(var(--spacing-pad) + var(--spacing-mark) / 2 - 1px);
   scale: 1 var(--drawn, 1);
