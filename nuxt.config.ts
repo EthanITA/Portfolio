@@ -42,7 +42,7 @@ const aiCrawlers = [
 export default defineNuxtConfig({
   aiReady: {
     contentSignal: { aiInput: true, aiTrain: true, search: true },
-    mdreamOptions: { filter: { exclude: ["[aria-hidden]", "[data-example]"] } },
+    mdreamOptions: { filter: { exclude: ["[aria-hidden]", "[data-example]", ".turn"] } },
     llmsTxt: {
       notes: [
         "I build AI products end to end. Agents write a lot of my code, and nothing goes out under my name that I can't explain.",

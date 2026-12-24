@@ -3,15 +3,15 @@ import { AgentAvatar } from "@cela/design";
 
 import type { Bubble } from "~/utils/ask/talk";
 
-const { bubble } = defineProps<{ bubble: Bubble }>();
+const { bubble, isPlain = false } = defineProps<{ bubble: Bubble; isPlain?: boolean }>();
 </script>
 
 <template>
-  <div class="bubble" :data-kind="bubble.kind">
+  <div class="bubble" :data-kind="bubble.kind" :data-plain="isPlain">
     <p v-if="bubble.kind === 'text'">{{ bubble.text }}</p>
     <WorkDrops v-else-if="bubble.kind === 'picture'" :picture="bubble.picture" />
     <template v-else-if="bubble.kind === 'faces'">
-      <AgentAvatar v-for="name in bubble.names" :key="name" :name :size="48" state="working" />
+      <AgentAvatar v-for="name in bubble.names" :key="name" :name :size="isPlain ? 32 : 48" state="working" />
     </template>
     <NuxtLink v-else-if="bubble.kind === 'link'" class="ink-btn ink-btn--secondary action" :to="bubble.to">
       {{ bubble.label }}
@@ -39,6 +39,14 @@ const { bubble } = defineProps<{ bubble: Bubble }>();
 
   &[data-kind="picture"] {
     @apply w-64;
+  }
+
+  &[data-plain="true"] {
+    @apply rounded-none bg-transparent p-0 text-row;
+
+    &[data-kind="picture"] {
+      @apply w-32;
+    }
   }
 }
 

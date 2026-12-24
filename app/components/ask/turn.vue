@@ -1,23 +1,30 @@
 <script setup lang="ts">
 import { AgentAvatar } from "@cela/design";
 
-import type { Turn } from "~/utils/ask/talk";
+import { bubblesOf, type Turn } from "~/utils/ask/talk";
+import { chief } from "~/utils/site/chief";
 
-const { turn } = defineProps<{ turn: Turn }>();
-const isWriting = computed(() => !!turn.ai && turn.ai !== "idle");
+const { isLast = false, turn } = defineProps<{ isLast?: boolean; turn: Turn }>();
+const isWriting = computed(() => turn.state === "thinking" || turn.state === "working");
 </script>
 
 <template>
-  <div class="turn" :data-space="`turn-${turn.id}`" data-space-move="carry">
-    <h2 :id="turn.id" class="question" tabindex="-1" :data-space="`ask-${turn.id}`">{{ turn.question }}</h2>
+  <div class="turn" :data-space="`turn-${turn.question.id}`" data-space-move="carry">
+    <h2 :id="turn.question.id" class="question" tabindex="-1" :data-space="`ask-${turn.question.id}`">
+      {{ turn.question.text }}
+    </h2>
     <TrunkStop>
       <template #mark>
-        <AgentAvatar v-if="turn.ai" name="Nova" :size="72" :state="turn.ai" />
-        <SiteMonogram v-else />
+        <AgentAvatar v-bind="chief" follow="pointer" :size="72" :state="turn.state" />
       </template>
-      <div class="answer" :aria-busy="isWriting" :aria-live="turn.ai && 'polite'">
-        <p v-if="turn.ai" class="author">An AI answers for me</p>
-        <AskBubble v-for="(bubble, order) in turn.answer" :key="order" :bubble :style="{ '--order': order }" />
+      <div class="answer" :aria-busy="isWriting" aria-live="polite">
+        <p class="author">An AI answers for me</p>
+        <AskBubble
+          v-for="(bubble, order) in bubblesOf(turn, isLast)"
+          :key="order"
+          :bubble
+          :style="{ '--order': order }"
+        />
       </div>
     </TrunkStop>
   </div>

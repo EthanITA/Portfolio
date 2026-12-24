@@ -1,90 +1,60 @@
-import { Space } from "@cela/design";
-import type { ComputedRef } from "vue";
+import { createSharedComposable } from "@vueuse/core";
+import type { ComputedRef, ShallowRef } from "vue";
 
+import type { Question } from "~/utils/ask/questions";
 import { readReply } from "~/utils/ask/reply";
-import { opening, paragraphs, plain, type Turn, turns } from "~/utils/ask/talk";
+import type { Turn } from "~/utils/ask/talk";
+import type { TopicName } from "~/utils/ask/topics";
 
 interface Talk {
-  ask: (turn: Turn) => Promise<void>;
+  ask: (question: Question, topic?: TopicName) => void;
   isWriting: ComputedRef<boolean>;
-  left: ComputedRef<Turn[]>;
-  shown: ComputedRef<Turn[]>;
+  said: ShallowRef<Turn[]>;
   stop: () => void;
-  write: (question: string) => Promise<void>;
+  unasked: (questions: Question[]) => Question[];
 }
 
-const NO_ANSWER = "\n\nThe AI can't answer right now. Email me the question and I'll answer it myself.";
+// One conversation for the whole visit, so what was asked at the foot of one page is still there on the next.
+export const useTalk = createSharedComposable((): Talk => {
+  const said = shallowRef<Turn[]>([]);
+  const writing = shallowReactive(new Set<AbortController>());
+  const isWriting = computed(() => writing.size > 0);
 
-const goTo = ({ id }: Turn): void => {
-  const question = document.getElementById(id);
-  question?.scrollIntoView({ behavior: "instant", block: "start" });
-  question?.focus({ preventScroll: true });
-};
-
-// The prerendered page holds every answer, for search engines and for a browser without scripts.
-export const useTalk = (): Talk => {
-  const route = useRoute();
-  const said = shallowRef([opening]);
-  const isWhole = ref(import.meta.server || !!useNuxtApp().isHydrating);
-  const writing = shallowRef<AbortController>();
-  const shown = computed(() => (isWhole.value ? [opening, ...turns] : said.value));
-  const left = computed(() => turns.filter((turn) => !said.value.includes(turn)));
-  const isWriting = computed(() => !!writing.value);
-
-  const say = async (turn: Turn): Promise<void> => {
-    said.value = [...said.value, turn];
-    await nextTick();
-    goTo(turn);
+  const answer = async (turn: Turn, topic?: TopicName): Promise<void> => {
+    const mine = new AbortController();
+    writing.add(mine);
+    const earlier = said.value.filter(({ state, words }) => state === "idle" && words).slice(-10);
+    const asked = {
+      question: turn.question.text,
+      said: earlier.map(({ question, words }) => ({ answer: words, question: question.text })),
+      topic,
+    };
+    const onWords = (words: string): void => {
+      turn.state = "working";
+      turn.words += words;
+    };
+    const hasFailed = await readReply({ asked, onWords, signal: mine.signal }).then(
+      () => false,
+      () => !mine.signal.aborted,
+    );
+    turn.state = hasFailed ? "error" : "idle";
+    writing.delete(mine);
   };
 
-  const ask = (turn: Turn): Promise<void> => Space.move(() => say(turn));
+  const unasked = (questions: Question[]): Question[] =>
+    questions.filter(({ id }) => !said.value.some(({ question }) => question.id === id));
+
+  const ask = (question: Question, topic?: TopicName): void => {
+    if (!unasked([question]).length) return;
+    const turn: Turn = shallowReactive({ question, state: "thinking", words: "" });
+    said.value = [...said.value, turn];
+    void answer(turn, topic);
+  };
 
   const stop = (): void => {
-    writing.value?.abort();
-    writing.value = undefined;
+    for (const each of writing) each.abort();
   };
-
-  const write = async (question: string): Promise<void> => {
-    stop();
-    const mine = new AbortController();
-    writing.value = mine;
-    const before = said.value.map((turn) => ({ answer: plain(turn), question: turn.question }));
-    const turn = shallowReactive<Turn>({
-      ai: "thinking",
-      answer: [{ kind: "waiting" }],
-      id: `yours-${said.value.length}`,
-      question,
-    });
-    const asking = ask(turn);
-
-    let words = "";
-    const onWords = (more: string): void => {
-      words += more;
-      turn.ai = "working";
-      turn.answer = paragraphs(words);
-    };
-    const asked = { question, said: before.filter(({ answer }) => answer).slice(-10) };
-    await readReply({ asked, onWords, signal: mine.signal }).catch(() => {
-      if (!mine.signal.aborted) onWords(NO_ANSWER);
-    });
-    turn.ai = "idle";
-    turn.answer = [...paragraphs(words), { kind: "email", question }];
-    if (writing.value === mine) writing.value = undefined;
-    await asking;
-  };
-
-  // A link to one question, /about#hire, opens the page with it asked. A prerendered page gets its hash only once it is mounted.
-  const openLinked = async (): Promise<void> => {
-    const linked = left.value.find(({ id }) => route.hash === `#${id}`);
-    if (linked) await say(linked);
-  };
-
-  onMounted(() => {
-    isWhole.value = false;
-    return openLinked();
-  });
-  watch(() => route.hash, openLinked);
   onScopeDispose(stop);
 
-  return { ask, isWriting, left, shown, stop, write };
-};
+  return { ask, isWriting, said, stop, unasked };
+});

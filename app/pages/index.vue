@@ -29,6 +29,7 @@ useSchemaOrg([
 
     <TrunkStop
       title="Sidecar"
+      topic="sidecar"
       say="Many Claude Code agents, one Mac app. A lead splits the work, a team builds it, and you only hear from them when they need an answer."
     >
       <template #mark><AgentAvatar name="Chief of Staff" rank="chief" :size="72" follow="pointer" /></template>
@@ -41,6 +42,7 @@ useSchemaOrg([
 
     <TrunkStop
       title="AI Shell"
+      topic="shell"
       say="Say what you want in plain words. It writes the command, runs it if it only looks, and stops before anything you can't take back."
     >
       <template #mark><ShellMark /></template>
@@ -50,12 +52,12 @@ useSchemaOrg([
       <ShellDemo class="show" />
     </TrunkStop>
 
-    <TrunkStop title="Work">
+    <TrunkStop title="Work" topic="work">
       <template #mark><SiteMonogram /></template>
       <WorkStage />
     </TrunkStop>
 
-    <TrunkStop>
+    <TrunkStop topic="how">
       <p class="pledge beside">
         Agents write a lot of my code. I wrote the rules they work under, I review what they ship, and nothing goes out
         under my name that I can't explain.

@@ -1,5 +1,6 @@
 import { links } from "../site/links";
 import { Picture } from "../work/picture";
+import { opening, type Question } from "./questions";
 
 export type Bubble =
   | { kind: "email"; question?: string }
@@ -10,91 +11,77 @@ export type Bubble =
   | { kind: "waiting" };
 
 export interface Turn {
-  ai?: "idle" | "thinking" | "working";
-  answer: Bubble[];
-  id: string;
-  question: string;
+  question: Question;
+  state: "error" | "idle" | "thinking" | "working";
+  words: string;
 }
 
-const text = (words: string): Bubble => ({ kind: "text", text: words });
+interface Show {
+  bubble: Bubble;
+  what: string;
+}
 
-export const paragraphs = (words: string): Bubble[] =>
+/** What Haiku can show in an answer, by writing its name in square brackets. */
+export const shows: Partial<Record<string, Show>> = {
+  cv: {
+    bubble: { kind: "link", label: "See my CV", to: "/cv" },
+    what: "a link to Marco's CV, for an answer about past jobs or studies",
+  },
+  kana: {
+    bubble: { kind: "picture", picture: Picture.kana },
+    what: "a picture of a Japanese letter, for an answer about learning Japanese",
+  },
+  robot: {
+    bubble: { kind: "picture", picture: Picture.robot },
+    what: "a picture of the robot Marco built in high school, for an answer that mentions it",
+  },
+  rulen: {
+    bubble: { kind: "link", label: "See Rulen", to: links.rulen },
+    what: "a link to Rulen, for an answer about LexSA or Rulen",
+  },
+  rules: {
+    bubble: { kind: "link", label: "The rules they work under", to: "/how" },
+    what: "a link to the rules Marco's agents work under, for an answer about quality or about how the agents work",
+  },
+  sage: {
+    bubble: { kind: "link", label: "See Sage", to: "/sage" },
+    what: "a link to Sage, for an answer about it",
+  },
+  shell: {
+    bubble: { kind: "link", label: "See AI Shell", to: "/shell" },
+    what: "a link to AI Shell, for an answer about it",
+  },
+  sidecar: {
+    bubble: { kind: "link", label: "See Sidecar", to: links.sidecar },
+    what: "a link to Sidecar, for an answer about it",
+  },
+  team: {
+    bubble: { kind: "faces", names: ["Nova", "Pike", "Esme", "Wren", "Ada", "Odin"] },
+    what: "the faces of the AI agents that build with Marco, for an answer about hiring Marco or about working alone",
+  },
+};
+
+const NO_ANSWER = "The AI can't answer right now. My CV has the facts, or email me and I'll answer you myself.\n\n[cv]";
+
+const paragraphs = (words: string): Bubble[] =>
   words
     .split(/\n{2,}/)
     .filter((paragraph) => paragraph.trim())
-    .map(text);
+    .map((text) => ({ kind: "text", text }));
 
-export const plain = ({ answer }: Turn): string =>
-  answer.flatMap((bubble) => (bubble.kind === "text" ? [bubble.text] : [])).join("\n\n");
+// While Haiku is still writing, the last name can be cut short, as in "[rob", so it waits for its bracket.
+const parse = (words: string): Bubble[] =>
+  words
+    .replace(/\[[^\]]*$/, "")
+    .split(/\[([^\]]*)\]/)
+    .flatMap((part, index) => (index % 2 ? (shows[part]?.bubble ?? []) : paragraphs(part)));
 
-export const opening: Turn = {
-  id: "who",
-  question: "Who are you?",
-  answer: [
-    text("Marco. I make software in Milan."),
-    text("I work on the app at Klarna, on the AI at Moneyfarm, and on Sidecar, which is mine."),
-  ],
+const emailOf = ({ id, isTyped, text }: Question): Bubble[] =>
+  id === opening.id ? [] : [{ kind: "email", question: isTyped ? text : undefined }];
+
+/** What an answer shows. Only the last one in a talk offers an email, so there is one button for it at a time. */
+export const bubblesOf = ({ question, state, words }: Turn, isLast: boolean): Bubble[] => {
+  if (state === "thinking") return [{ kind: "waiting" }];
+  const email = isLast && state !== "working" ? emailOf(question) : [];
+  return [...parse(state === "error" ? `${words}\n\n${NO_ANSWER}` : words), ...email];
 };
-
-export const turns: Turn[] = [
-  {
-    id: "hire",
-    question: "Can I hire you?",
-    answer: [
-      text("Yes. I build web apps with a team of AI agents, and you only ever talk to me."),
-      { kind: "faces", names: ["Nova", "Pike", "Esme", "Wren", "Ada", "Odin"] },
-      text("Front end, back end and hosting, in Nuxt and TypeScript. AI inside the app too, if you need it."),
-      text("Two people, four small companies and one big one have hired me so far."),
-      { kind: "email" },
-    ],
-  },
-  {
-    id: "alone",
-    question: "Do you work alone?",
-    answer: [
-      text("No. I run the agents in Sidecar, the app I make. A lead splits the work, the others build it, and I decide what ships."),
-      text("Nothing goes out under my name that I can't explain."),
-      { kind: "link", label: "The rules they work under", to: "/how" },
-    ],
-  },
-  {
-    id: "start",
-    question: "How did you get into this?",
-    answer: [
-      text("With a robot. For my high school diploma I built a small humanoid that you drove from a phone."),
-      { kind: "picture", picture: Picture.robot },
-      text(
-        "Then computer science in Bologna, and years later an MBA, because I want to build a business and not only the software inside it.",
-      ),
-    ],
-  },
-  {
-    id: "startup",
-    question: "What happened to your startup?",
-    answer: [
-      text("I co-founded LexSA, an AI for tax professionals, and was its CTO. I left in 2025."),
-      text("It's called Rulen now, and it raised €1.8M in 2026."),
-      { kind: "link", label: "See Rulen", to: links.rulen },
-    ],
-  },
-  {
-    id: "before",
-    question: "Where did you work before?",
-    answer: [
-      text(
-        "At Deloitte I moved the work of receptionists onto software, one branch at a time, with the people whose job it changed.",
-      ),
-      text("Then at Indra I built apps for Italy's energy companies."),
-      { kind: "link", label: "See my CV", to: "/cv" },
-    ],
-  },
-  {
-    id: "learning",
-    question: "What are you learning?",
-    answer: [
-      text("Japanese."),
-      { kind: "picture", picture: Picture.kana },
-      text("That's the first letter. You say it “ah”."),
-    ],
-  },
-];

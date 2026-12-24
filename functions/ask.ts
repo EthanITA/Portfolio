@@ -3,6 +3,7 @@ import type { Stream } from "@anthropic-ai/sdk/streaming";
 
 import { Asked } from "../app/utils/ask/asked";
 import { brief } from "../app/utils/ask/brief";
+import { topics } from "../app/utils/ask/topics";
 
 interface Context {
   env: { ANTHROPIC_API_KEY: string };
@@ -28,7 +29,8 @@ export const onRequestPost = async ({ env, request }: Context): Promise<Response
   const { data: asked } = Asked.safeParse(await request.json());
   if (!asked) return new Response("Send one question and up to ten earlier answers.", { status: 400 });
 
-  const { question, said } = asked;
+  const { question, said, topic = "anything" } = asked;
+  const { subject } = topics[topic];
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 20_000 });
   const events = await client.messages.create({
     max_tokens: 4000,
@@ -42,7 +44,7 @@ export const onRequestPost = async ({ env, request }: Context): Promise<Response
     model: "claude-haiku-5-5",
     output_config: { effort: "medium" },
     stream: true,
-    system: brief,
+    system: subject ? `${brief}\n\nThe question was asked next to ${subject}, so "it" or "this" can mean that.` : brief,
   });
 
   return new Response(wordsOf(events).pipeThrough(new TextEncoderStream()), {

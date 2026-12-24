@@ -19,7 +19,7 @@ useSeoMeta({ title: String(error.status) });
 
 <style scoped>
 .lost {
-  @apply flex min-h-[calc(100svh-88px)] flex-col items-start justify-end gap-10 px-pad pb-[clamp(72px,11vw,150px)];
+  @apply flex min-h-[calc(100svh-88px)] flex-col items-start justify-end gap-10 px-pad pb-[clamp(112px,11vw,150px)];
 }
 
 .title {
