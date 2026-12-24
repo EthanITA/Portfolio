@@ -3,8 +3,8 @@ import { Composer } from "@cela/design";
 
 import type { Turn } from "~/utils/ask/talk";
 
-const { left } = defineProps<{ left: Turn[] }>();
-const emit = defineEmits<{ ask: [turn: Turn]; write: [question: string] }>();
+const { isWriting = false, left } = defineProps<{ isWriting?: boolean; left: Turn[] }>();
+const emit = defineEmits<{ ask: [turn: Turn]; stop: []; write: [question: string] }>();
 </script>
 
 <template>
@@ -26,8 +26,9 @@ const emit = defineEmits<{ ask: [turn: Turn]; write: [question: string] }>();
         class="own"
         label="Your question"
         placeholder="Ask something else"
-        send-tip="Send by email"
+        :busy="isWriting"
         @send="emit('write', $event)"
+        @stop="emit('stop')"
       />
     </div>
   </div>

@@ -3,17 +3,17 @@ import { seo } from "~/utils/site/seo";
 
 usePage(seo.about);
 
-const { ask, left, shown, write } = useTalk();
+const { ask, isWriting, left, shown, stop, write } = useTalk();
 </script>
 
 <template>
   <TrunkLine is-eager near>
     <template #title>
-      <TrunkTitle text="Ask me anything">No bot here. Pick a question, or send me your own.</TrunkTitle>
+      <TrunkTitle text="Ask me anything">Pick a question, or type your own and an AI answers for me.</TrunkTitle>
     </template>
 
     <AskTurn v-for="turn in shown" :key="turn.id" class="turn" :turn />
-    <AskNext class="next" :left @ask="ask" @write="write" />
+    <AskNext class="next" :is-writing :left @ask="ask" @stop="stop" @write="write" />
   </TrunkLine>
 </template>
 

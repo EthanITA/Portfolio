@@ -1,17 +1,19 @@
 import { Space } from "@cela/design";
 import type { ComputedRef } from "vue";
 
-import { opening, type Turn, turns, written } from "~/utils/ask/talk";
-import { emailParts } from "~/utils/site/links";
+import { readReply } from "~/utils/ask/reply";
+import { opening, paragraphs, plain, type Turn, turns } from "~/utils/ask/talk";
 
 interface Talk {
   ask: (turn: Turn) => Promise<void>;
+  isWriting: ComputedRef<boolean>;
   left: ComputedRef<Turn[]>;
   shown: ComputedRef<Turn[]>;
+  stop: () => void;
   write: (question: string) => Promise<void>;
 }
 
-const SUBJECT = "A question from madong.me";
+const NO_ANSWER = "\n\nThe AI can't answer right now. Email me the question and I'll answer it myself.";
 
 const goTo = ({ id }: Turn): void => {
   const question = document.getElementById(id);
@@ -24,8 +26,10 @@ export const useTalk = (): Talk => {
   const route = useRoute();
   const said = shallowRef([opening]);
   const isWhole = ref(import.meta.server || !!useNuxtApp().isHydrating);
+  const writing = shallowRef<AbortController>();
   const shown = computed(() => (isWhole.value ? [opening, ...turns] : said.value));
   const left = computed(() => turns.filter((turn) => !said.value.includes(turn)));
+  const isWriting = computed(() => !!writing.value);
 
   const say = async (turn: Turn): Promise<void> => {
     said.value = [...said.value, turn];
@@ -35,11 +39,38 @@ export const useTalk = (): Talk => {
 
   const ask = (turn: Turn): Promise<void> => Space.move(() => say(turn));
 
+  const stop = (): void => {
+    writing.value?.abort();
+    writing.value = undefined;
+  };
+
   const write = async (question: string): Promise<void> => {
-    await ask(written(question, said.value.length));
-    const mail = new URL(`mailto:${emailParts.join("@")}`);
-    mail.search = `subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(question)}`;
-    location.href = mail.href;
+    stop();
+    const mine = new AbortController();
+    writing.value = mine;
+    const before = said.value.map((turn) => ({ answer: plain(turn), question: turn.question }));
+    const turn = shallowReactive<Turn>({
+      ai: "thinking",
+      answer: [{ kind: "waiting" }],
+      id: `yours-${said.value.length}`,
+      question,
+    });
+    const asking = ask(turn);
+
+    let words = "";
+    const onWords = (more: string): void => {
+      words += more;
+      turn.ai = "working";
+      turn.answer = paragraphs(words);
+    };
+    const asked = { question, said: before.filter(({ answer }) => answer).slice(-10) };
+    await readReply({ asked, onWords, signal: mine.signal }).catch(() => {
+      if (!mine.signal.aborted) onWords(NO_ANSWER);
+    });
+    turn.ai = "idle";
+    turn.answer = [...paragraphs(words), { kind: "email", question }];
+    if (writing.value === mine) writing.value = undefined;
+    await asking;
   };
 
   // A link to one question, /about#hire, opens the page with it asked. A prerendered page gets its hash only once it is mounted.
@@ -53,6 +84,7 @@ export const useTalk = (): Talk => {
     return openLinked();
   });
   watch(() => route.hash, openLinked);
+  onScopeDispose(stop);
 
-  return { ask, left, shown, write };
+  return { ask, isWriting, left, shown, stop, write };
 };

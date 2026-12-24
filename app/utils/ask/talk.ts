@@ -1,20 +1,31 @@
-import { Picture } from "~/utils/work/picture";
-import { links } from "~/utils/site/links";
+import { links } from "../site/links";
+import { Picture } from "../work/picture";
 
 export type Bubble =
-  | { kind: "email"; isAddress?: boolean }
+  | { kind: "email"; question?: string }
   | { kind: "faces"; names: string[] }
   | { kind: "link"; label: string; to: string }
   | { kind: "picture"; picture: Picture }
-  | { kind: "text"; text: string };
+  | { kind: "text"; text: string }
+  | { kind: "waiting" };
 
 export interface Turn {
+  ai?: "idle" | "thinking" | "working";
   answer: Bubble[];
   id: string;
   question: string;
 }
 
 const text = (words: string): Bubble => ({ kind: "text", text: words });
+
+export const paragraphs = (words: string): Bubble[] =>
+  words
+    .split(/\n{2,}/)
+    .filter((paragraph) => paragraph.trim())
+    .map(text);
+
+export const plain = ({ answer }: Turn): string =>
+  answer.flatMap((bubble) => (bubble.kind === "text" ? [bubble.text] : [])).join("\n\n");
 
 export const opening: Turn = {
   id: "who",
@@ -87,12 +98,3 @@ export const turns: Turn[] = [
     ],
   },
 ];
-
-export const written = (question: string, count: number): Turn => ({
-  id: `yours-${count}`,
-  question,
-  answer: [
-    text("Your email app has it now, so press send there. If nothing opened, write to me here."),
-    { kind: "email", isAddress: true },
-  ],
-});

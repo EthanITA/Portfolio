@@ -16,7 +16,11 @@ const { bubble } = defineProps<{ bubble: Bubble }>();
     <NuxtLink v-else-if="bubble.kind === 'link'" class="ink-btn ink-btn--secondary action" :to="bubble.to">
       {{ bubble.label }}
     </NuxtLink>
-    <SiteEmail v-else class="ink-btn ink-btn--primary action" :reveal="bubble.isAddress" />
+    <p v-else-if="bubble.kind === 'waiting'" class="waiting">Thinking</p>
+    <SiteEmail v-else-if="bubble.question" class="ink-btn ink-btn--secondary action" :question="bubble.question">
+      Email me this question
+    </SiteEmail>
+    <SiteEmail v-else class="ink-btn ink-btn--primary action" />
   </div>
 </template>
 
@@ -38,6 +42,10 @@ const { bubble } = defineProps<{ bubble: Bubble }>();
   }
 }
 
+.waiting {
+  @apply text-ink-secondary motion-safe:animate-[ink-breathe_2s_var(--ease-in-out)_infinite];
+}
+
 /* A face is drawn by a script, so a browser without them gets no empty bubble. */
 :root:not([data-motion]) .bubble[data-kind="faces"] {
   @apply hidden;
@@ -49,6 +57,10 @@ const { bubble } = defineProps<{ bubble: Bubble }>();
       translate var(--duration-arrive) var(--ease-out),
       opacity var(--duration-arrive) var(--ease-out);
     transition-delay: calc(80ms + var(--order) * 110ms);
+
+    @starting-style {
+      @apply translate-y-4.5 opacity-0;
+    }
   }
 
   :root[data-motion="on"] [data-landed="false"] .bubble {
