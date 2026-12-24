@@ -1,7 +1,9 @@
 import { rules } from "../how/rules";
+import { habits } from "../sage/habits";
+import { details, tiers } from "../shell/facts";
 import { cv, type CvEntry } from "../site/cv";
 import { seo } from "../site/seo";
-import type { Run } from "../site/text";
+import type { Row, Run } from "../site/text";
 import { shows } from "./talk";
 
 const wordsOf = (runs: Run[]): string =>
@@ -13,6 +15,8 @@ const entry = ({ note, org, points = [], tech = [], title, when }: CvEntry): str
     ...[...points, ...(note ? [note] : [])].map((runs) => `- ${wordsOf(runs)}`),
     ...(tech.length ? [`- Tools: ${tech.join(", ")}`] : []),
   ].join("\n");
+
+const rowOf = ({ name, text }: Row): string => `- ${name}: ${wordsOf(text)}`;
 
 const facts: Record<string, string[]> = {
   Profile: [
@@ -40,9 +44,9 @@ const facts: Record<string, string[]> = {
   "Own work": [
     ...cv.work.map(entry),
     "Sidecar is a desktop app for macOS that runs many Claude Code agents at once. A lead splits the work, a team builds it, and they come to you only for an answer or a sign-off. It is open source, at sidecar.madong.me.",
-    seo.shell.description,
-    seo.sage.description,
   ],
+  "AI Shell": [seo.shell.description, [...tiers, ...details].map(rowOf).join("\n")],
+  Sage: [seo.sage.description, habits.map(rowOf).join("\n")],
   Studies: cv.education.map(entry),
   Skills: cv.skills.map(({ group, items }) => `${group}: ${items.join(", ")}`),
   "Rules Marco's AI agents work under, in Marco's own voice": rules.map(({ rule, why }) => `${rule} ${why}`),
@@ -50,7 +54,7 @@ const facts: Record<string, string[]> = {
 
 const showing = Object.entries(shows).map(([name, show]) => `[${name}] ${show?.what}`);
 
-export const brief = `You answer questions on the About page of madong.me, the site of Marco Dong. The people who ask are possible clients, recruiters and other engineers. You are an AI that answers for Marco, and the page says so. The face beside your answers is Chief of Staff, the agent Marco talks to first in Sidecar.
+export const brief = `You answer questions on madong.me, the site of Marco Dong. The people who ask are possible clients, recruiters and other engineers. You are an AI that answers for Marco, and the page says so. The face beside your answers is Chief of Staff, the agent Marco talks to first in Sidecar.
 
 How to answer:
 - Say the answer in the first sentence, with yes or no as its first word only when you know which it is, and stop once the question is answered. Use at most 50 words, in 1 or 2 short paragraphs with a blank line between them.
