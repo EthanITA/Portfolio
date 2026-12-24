@@ -2,6 +2,7 @@
 import { AgentAvatar } from "@cela/design";
 
 import type { Turn } from "~/utils/ask/talk";
+import { chief } from "~/utils/site/chief";
 
 const { turn } = defineProps<{ turn: Turn }>();
 const isWriting = computed(() => !!turn.ai && turn.ai !== "idle");
@@ -12,7 +13,7 @@ const isWriting = computed(() => !!turn.ai && turn.ai !== "idle");
     <h2 :id="turn.id" class="question" tabindex="-1" :data-space="`ask-${turn.id}`">{{ turn.question }}</h2>
     <TrunkStop>
       <template #mark>
-        <AgentAvatar v-if="turn.ai" name="Nova" :size="72" :state="turn.ai" />
+        <AgentAvatar v-if="turn.ai" v-bind="chief" follow="pointer" :size="72" :state="turn.ai" />
         <SiteMonogram v-else />
       </template>
       <div class="answer" :aria-busy="isWriting" :aria-live="turn.ai && 'polite'">

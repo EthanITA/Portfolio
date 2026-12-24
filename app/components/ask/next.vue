@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { Composer } from "@cela/design";
+import { AgentAvatar, Composer } from "@cela/design";
 
 import type { Turn } from "~/utils/ask/talk";
+import { chief } from "~/utils/site/chief";
 
 const { isWriting = false, left } = defineProps<{ isWriting?: boolean; left: Turn[] }>();
 const emit = defineEmits<{ ask: [turn: Turn]; stop: []; write: [question: string] }>();
+const words = ref("");
 </script>
 
 <template>
@@ -23,13 +25,23 @@ const emit = defineEmits<{ ask: [turn: Turn]; stop: []; write: [question: string
     </div>
     <div data-space="ask-write" data-space-move="carry">
       <Composer
+        v-model="words"
         class="own"
         label="Your question"
         placeholder="Ask something else"
         :busy="isWriting"
         @send="emit('write', $event)"
         @stop="emit('stop')"
-      />
+      >
+        <template #start>
+          <AgentAvatar
+            v-bind="chief"
+            :follow="words ? '.own textarea' : 'pointer'"
+            :size="28"
+            :state="isWriting ? 'working' : 'idle'"
+          />
+        </template>
+      </Composer>
     </div>
   </div>
 </template>
