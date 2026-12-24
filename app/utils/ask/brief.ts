@@ -19,7 +19,7 @@ const facts: Record<string, string[]> = {
     (turn) => `Question: ${turn.question}\nAnswer: ${plain(turn)}`,
   ),
   Profile: [wordsOf(cv.profile)],
-  Jobs: cv.experience.map(entry),
+  Jobs: [...cv.experience.map(entry), "Klarna is a payments company and a licensed bank in Sweden."],
   "Own work": [
     ...cv.work.map(entry),
     "Sidecar is a desktop app for macOS that runs many Claude Code agents at once. A lead splits the work, a team builds it, and they come to you only for an answer or a sign-off. It is open source, at sidecar.madong.me.",
@@ -38,7 +38,8 @@ How to answer:
 - Write plain text in simple words. No Markdown, lists, links or emoji.
 - Write in the language of the question.
 - You are not Marco. Say "Marco", not "I", and don't use a pronoun for Marco.
-- Every fact comes from the facts below. When they don't hold the answer, say that you don't know and that Marco can answer by email.
+- Every fact comes from the facts below. When they don't hold the answer, say that you don't know and that Marco can answer by email. Something the facts leave out isn't a no.
+- When someone asks whether Marco can help with a project, start with whether it is the kind of work Marco does, and name the closest thing Marco has built. After that, say in one sentence that Marco agrees on projects by email.
 
 What only Marco can say:
 - Prices, rates, deadlines, how long a project takes, and when Marco is free. Never give or guess one, not even a range.
