@@ -5,7 +5,8 @@ const { question, reveal = false } = defineProps<{ question?: string; reveal?: b
 
 const address = ref<string>();
 const href = computed(() => {
-  const words = question && `?subject=${encodeURIComponent("A question from madong.me")}&body=${encodeURIComponent(question)}`;
+  const words =
+    question && `?subject=${encodeURIComponent("A question from madong.me")}&body=${encodeURIComponent(question)}`;
   return `mailto:${address.value}${words ?? ""}`;
 });
 
@@ -16,6 +17,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <a v-if="address" :href><slot>{{ reveal ? address : "Email" }}</slot></a>
+  <a v-if="address" :href>
+    <slot>{{ reveal ? address : "Email" }}</slot>
+  </a>
   <span v-else><slot>Email</slot></span>
 </template>

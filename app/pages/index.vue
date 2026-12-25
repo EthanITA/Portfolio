@@ -34,7 +34,8 @@ useSchemaOrg([
     >
       <template #mark><AgentAvatar name="Chief of Staff" rank="chief" :size="72" follow="pointer" /></template>
       <div class="ways">
-        <a class="ink-btn ink-btn--primary action" :href="links.sidecar">See Sidecar</a>{{ " " }}
+        <a class="ink-btn ink-btn--primary action" :href="links.sidecar">See Sidecar</a>
+        {{ " " }}
         <a class="ink-btn ink-btn--secondary action" :href="links.sidecarSource">GitHub</a>
       </div>
       <SidecarTeams class="show" />

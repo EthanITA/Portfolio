@@ -14,13 +14,7 @@ const bubbles = computed(() =>
   <div class="reply">
     <p class="question" :data-space="`ask-${turn.question.id}`">{{ turn.question.text }}</p>
     <div class="answer" aria-live="polite">
-      <AskBubble
-        v-for="(bubble, order) in bubbles"
-        :key="order"
-        :bubble
-        is-plain
-        :style="{ '--order': order }"
-      />
+      <AskBubble v-for="(bubble, order) in bubbles" :key="order" :bubble is-plain :style="{ '--order': order }" />
     </div>
   </div>
 </template>

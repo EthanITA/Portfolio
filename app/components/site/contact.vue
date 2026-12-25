@@ -6,8 +6,10 @@ import { links } from "~/utils/site/links";
   <div class="contact" data-topic="anything">
     <h2 class="hello">Say hello.</h2>
     <div class="ways">
-      <a class="ink-btn ink-btn--primary action" :href="links.linkedin" rel="me noopener">LinkedIn</a>{{ " " }}
-      <SiteEmail class="ink-btn ink-btn--secondary action" />{{ " " }}
+      <a class="ink-btn ink-btn--primary action" :href="links.linkedin" rel="me noopener">LinkedIn</a>
+      {{ " " }}
+      <SiteEmail class="ink-btn ink-btn--secondary action" />
+      {{ " " }}
       <a class="ink-btn ink-btn--secondary action" :href="links.github" rel="me noopener">GitHub</a>
     </div>
     <SiteFooter class="foot" />

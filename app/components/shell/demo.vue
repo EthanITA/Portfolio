@@ -56,20 +56,29 @@ const { stop } = useIntersectionObserver(
     <div ref="screen" class="screen" aria-live="polite" :aria-busy="replay.phase !== 'done'">
       <p class="line">
         <span class="prompt" aria-hidden="true">~</span>
-        <span>{{ typed }}<span v-if="replay.phase === 'typing'" class="caret" /></span>
+        <span>
+          <span>{{ typed }}</span>
+          <span v-if="replay.phase === 'typing'" class="caret" />
+        </span>
       </p>
       <p v-if="replay.phase === 'waiting'" class="out waiting">thinking</p>
       <template v-if="replay.phase === 'done'">
         <p v-if="ask.note" class="note" :data-tier="ask.tier">{{ ask.note }}</p>
         <p v-if="ask.tier === 'caution'" class="line">
           <span class="prompt" aria-hidden="true">~</span>
-          <span>{{ ask.command }}<span class="caret" /></span>
+          <span>
+            <span>{{ ask.command }}</span>
+            <span class="caret" />
+          </span>
         </p>
         <p v-else class="out">{{ ask.command }}</p>
         <p v-if="ask.output" class="out">{{ ask.output }}</p>
         <p v-if="ask.tier === 'danger'" class="line">
           <span class="prompt" aria-hidden="true">?</span>
-          <span>put it on your line? [y/N] <span class="caret" /></span>
+          <span>
+            put it on your line? [y/N]
+            <span class="caret" />
+          </span>
         </p>
         <p class="says">{{ ask.says }}</p>
       </template>

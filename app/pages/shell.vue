@@ -20,7 +20,9 @@ useSchemaOrg([
   <TrunkLine>
     <template #title>
       <TrunkTitle text="Plain words in, a shell command out">
-        AI Shell sits in your terminal. Type <code class="key">?</code> and say what you want.
+        AI Shell sits in your terminal. Type
+        <code class="key">?</code>
+        and say what you want.
       </TrunkTitle>
     </template>
 

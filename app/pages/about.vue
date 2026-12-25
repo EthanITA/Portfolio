@@ -56,7 +56,9 @@ watch(
     />
     <AskChips class="left" :questions="left" @ask="move" />
     <p class="unanswered">
-      The AI needs JavaScript to answer. <NuxtLink class="link" to="/cv">My CV</NuxtLink> has the facts.
+      The AI needs JavaScript to answer.
+      <NuxtLink class="link" to="/cv">My CV</NuxtLink>
+      has the facts.
     </p>
   </TrunkLine>
 </template>
