@@ -64,7 +64,7 @@ export const shows: Partial<Record<string, Show>> = {
   },
 };
 
-const NO_ANSWER = "The AI can't answer right now. My CV has the facts, or email me and I'll answer you myself.\n\n[cv]";
+const NO_ANSWER = "My Chief of Staff can't answer right now. My CV has the facts, or email me and I'll answer you myself.\n\n[cv]";
 
 const paragraphs = (words: string): Bubble[] =>
   words

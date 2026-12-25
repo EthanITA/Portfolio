@@ -44,7 +44,10 @@ watch(
 <template>
   <TrunkLine is-eager near>
     <template #title>
-      <TrunkTitle text="Ask me anything">Pick a question, or type your own and an AI answers for me.</TrunkTitle>
+      <TrunkTitle text="Ask me anything">
+        Pick a question, or type your own, and my Chief of Staff answers for me. It's one of my AI agents, and I can
+        read what you ask.
+      </TrunkTitle>
     </template>
 
     <AskTurn
@@ -56,7 +59,7 @@ watch(
     />
     <AskChips class="left" :questions="left" @ask="move" />
     <p class="unanswered">
-      The AI needs JavaScript to answer.
+      My Chief of Staff needs JavaScript to answer.
       <NuxtLink class="link" to="/cv">My CV</NuxtLink>
       has the facts.
     </p>

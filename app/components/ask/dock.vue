@@ -80,7 +80,7 @@ const back = (): void => (isWriting.value ? stop() : fold());
               </div>
             </div>
           </SiteGlide>
-          <p class="author">An AI answers for me</p>
+          <p class="author">My Chief of Staff answers for me. It's one of my AI agents, and I can read what you ask.</p>
           <SiteGlide><AskChips class="asks" :questions="asks" @ask="pick" /></SiteGlide>
         </div>
       </template>
