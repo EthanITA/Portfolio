@@ -8,14 +8,9 @@ const { isLead = false, member } = defineProps<{ isLead?: boolean; member: Membe
 
 <template>
   <div class="member" :data-lead="isLead">
-    <AgentAvatar
-      :name="member.name"
-      :rank="isLead ? 'lead' : 'member'"
-      :state="member.state"
-      :size="isLead ? 48 : 32"
-    />
+    <AgentAvatar v-bind="member.agent" :size="isLead ? 48 : 32" />
     <p>
-      <span class="name">{{ member.name }}</span>
+      <span class="name">{{ member.agent.name }}</span>
       {{ " " }}
       <span class="says">{{ member.says }}</span>
     </p>

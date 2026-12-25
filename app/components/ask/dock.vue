@@ -4,7 +4,7 @@ import { onClickOutside, useEventListener } from "@vueuse/core";
 
 import type { Question } from "~/utils/ask/questions";
 import { topics } from "~/utils/ask/topics";
-import { chief } from "~/utils/site/chief";
+import { Cast } from "~/utils/site/cast";
 import { seo } from "~/utils/site/seo";
 
 const { ask, isWriting, said, stop, unasked } = useTalk();
@@ -86,7 +86,7 @@ const back = (): void => (isWriting.value ? stop() : fold());
       </template>
       <template #start>
         <AgentAvatar
-          v-bind="chief"
+          v-bind="Cast.chief"
           :follow="words ? '.prompt textarea' : 'pointer'"
           :size="28"
           :state="isWriting ? 'working' : 'idle'"

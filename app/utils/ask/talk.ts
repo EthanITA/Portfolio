@@ -1,10 +1,13 @@
+import type { Agent } from "@cela/design";
+
+import { Cast } from "../site/cast";
 import { links } from "../site/links";
 import { Picture } from "../work/picture";
 import { opening, type Question } from "./questions";
 
 export type Bubble =
   | { kind: "email"; question?: string }
-  | { kind: "faces"; names: string[] }
+  | { agents: Agent[]; kind: "faces" }
   | { kind: "link"; label: string; to: string }
   | { kind: "picture"; picture: Picture }
   | { kind: "text"; text: string }
@@ -56,7 +59,7 @@ export const shows: Partial<Record<string, Show>> = {
     what: "a link to Sidecar, for an answer about it",
   },
   team: {
-    bubble: { kind: "faces", names: ["Nova", "Pike", "Esme", "Wren", "Ada", "Odin"] },
+    bubble: { agents: [Cast.lachlan, Cast.odin, Cast.bill, Cast.mo, Cast.wren, Cast.pike], kind: "faces" },
     what: "the faces of the AI agents that build with Marco, for an answer about hiring Marco or about working alone",
   },
 };

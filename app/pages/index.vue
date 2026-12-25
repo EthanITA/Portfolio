@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { AgentAvatar } from "@cela/design";
 
+import { Cast } from "~/utils/site/cast";
 import { links } from "~/utils/site/links";
 import { seo } from "~/utils/site/seo";
 
@@ -32,7 +33,7 @@ useSchemaOrg([
       topic="sidecar"
       say="Many Claude Code agents, one Mac app. A lead splits the work, a team builds it, and you only hear from them when they need an answer."
     >
-      <template #mark><AgentAvatar name="Chief of Staff" rank="chief" :size="72" follow="pointer" /></template>
+      <template #mark><AgentAvatar v-bind="Cast.chief" :size="72" follow="pointer" /></template>
       <div class="ways">
         <a class="ink-btn ink-btn--primary action" :href="links.sidecar">See Sidecar</a>
         {{ " " }}
