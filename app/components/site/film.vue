@@ -58,7 +58,7 @@ useSchemaOrg([
         :controls="hasControls"
         playsinline
         preload="none"
-        :src="film.src"
+        :src="film.stream"
         @ended="close"
       />
       <Button class="shut" @click="close">Close</Button>

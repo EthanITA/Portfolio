@@ -1,14 +1,13 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { Stream } from "@anthropic-ai/sdk/streaming";
+import { defineHandler } from "nitro";
+import { readValidatedBody } from "nitro/h3";
 
-import { Asked } from "../app/utils/ask/asked";
-import { brief } from "../app/utils/ask/brief";
-import { topics } from "../app/utils/ask/topics";
-
-interface Context {
-  env: { ANTHROPIC_API_KEY: string };
-  request: Request;
-}
+import { Asked } from "../../app/utils/ask/asked";
+import { topics } from "../../app/utils/ask/topics";
+import { brief } from "../utils/ask/brief";
+import { through } from "../utils/ask/gateway";
+import { envOf } from "../utils/cloudflare";
 
 const wordsOf = (events: Stream<Anthropic.RawMessageStreamEvent>): ReadableStream<string> =>
   new ReadableStream({
@@ -25,13 +24,18 @@ const wordsOf = (events: Stream<Anthropic.RawMessageStreamEvent>): ReadableStrea
   });
 
 // A missing key or a reached spending limit throws here, so the page gets an error and offers an email instead.
-export const onRequestPost = async ({ env, request }: Context): Promise<Response> => {
-  const { data: asked } = Asked.safeParse(await request.json());
-  if (!asked) return new Response("Send one question and up to ten earlier answers.", { status: 400 });
-
-  const { question, said, topic = "anything" } = asked;
+// The gateway takes the key for ours only in x-api-key, and the SDK alone would send it as a bearer token.
+export default defineHandler(async (event): Promise<Response> => {
+  const { isTyped, question, said, talk, topic = "anything" } = await readValidatedBody(event, Asked);
+  const { AI, ANTHROPIC_API_KEY } = envOf(event);
   const { subject } = topics[topic];
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 20_000 });
+  const client = new Anthropic({
+    apiKey: null,
+    defaultHeaders: { "x-api-key": ANTHROPIC_API_KEY },
+    fetch: through(AI, { isTyped, site: event.url.host, talk, topic }),
+    maxRetries: 1,
+    timeout: 20_000,
+  });
   const events = await client.messages.create({
     max_tokens: 4000,
     messages: [
@@ -50,4 +54,4 @@ export const onRequestPost = async ({ env, request }: Context): Promise<Response
   return new Response(wordsOf(events).pipeThrough(new TextEncoderStream()), {
     headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" },
   });
-};
+});

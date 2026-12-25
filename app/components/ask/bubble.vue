@@ -11,7 +11,13 @@ const { bubble, isPlain = false } = defineProps<{ bubble: Bubble; isPlain?: bool
     <p v-if="bubble.kind === 'text'">{{ bubble.text }}</p>
     <WorkDrops v-else-if="bubble.kind === 'picture'" :picture="bubble.picture" />
     <template v-else-if="bubble.kind === 'faces'">
-      <AgentAvatar v-for="name in bubble.names" :key="name" :name :size="isPlain ? 32 : 48" state="working" />
+      <AgentAvatar
+        v-for="agent in bubble.agents"
+        :key="agent.name"
+        v-bind="agent"
+        :size="isPlain ? 32 : 48"
+        state="working"
+      />
     </template>
     <NuxtLink v-else-if="bubble.kind === 'link'" class="ink-btn ink-btn--secondary action" :to="bubble.to">
       {{ bubble.label }}

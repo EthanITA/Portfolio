@@ -2,6 +2,7 @@
 import { AgentAvatar } from "@cela/design";
 
 import { rules } from "~/utils/how/rules";
+import { Cast } from "~/utils/site/cast";
 import { seo } from "~/utils/site/seo";
 
 interface Step {
@@ -40,7 +41,7 @@ const steps: Step[] = [
       <ol>
         <li v-for="{ isMine, name, what } in steps" :key="name" class="step">
           <SiteMonogram v-if="isMine" :size="40" />
-          <AgentAvatar v-else name="Nova" :size="40" />
+          <AgentAvatar v-else v-bind="Cast.pike" :size="40" />
           <h3 class="name">{{ name }}</h3>
           <p>{{ what }}</p>
         </li>

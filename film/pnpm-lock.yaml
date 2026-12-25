@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@cela/design':
         specifier: github:cela-sage/design
-        version: https://codeload.github.com/cela-sage/design/tar.gz/ecc64e6042bc57ca40d752918ee94c9bd24ed6e9(vue@3.5.48(typescript@6.0.3))
+        version: https://codeload.github.com/cela-sage/design/tar.gz/be1172a8a00adcf3879ae8a93d96761306ab5357(vue@3.5.48(typescript@6.0.3))
       '@remotion/cli':
         specifier: 4.0.551
         version: 4.0.551(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(typescript@6.0.3)
@@ -115,8 +115,8 @@ packages:
     resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
     engines: {node: '>=6.9.0'}
 
-  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/ecc64e6042bc57ca40d752918ee94c9bd24ed6e9':
-    resolution: {gitHosted: true, integrity: sha512-bEihElcakm/3n773TAY4oCHCrTB2Eh8aeXAvFN4r9QjdJ/rkbIpO4BMHBnvIbFZbk7Je0jLhc9HLQgLss1bysw==, tarball: https://codeload.github.com/cela-sage/design/tar.gz/ecc64e6042bc57ca40d752918ee94c9bd24ed6e9}
+  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/be1172a8a00adcf3879ae8a93d96761306ab5357':
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/cela-sage/design/tar.gz/be1172a8a00adcf3879ae8a93d96761306ab5357}
     version: 1.0.0
     peerDependencies:
       monaco-editor: ^0.57.0
@@ -1506,7 +1506,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
 
-  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/ecc64e6042bc57ca40d752918ee94c9bd24ed6e9(vue@3.5.48(typescript@6.0.3))':
+  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/be1172a8a00adcf3879ae8a93d96761306ab5357(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       vue: 3.5.48(typescript@6.0.3)
 

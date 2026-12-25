@@ -9,10 +9,10 @@ const last = computed(() => (hasShipped.value ? shipping : asking));
 
 <template>
   <div class="teams" aria-live="polite" data-example>
-    <div v-for="{ lead, members } in [...teams, last]" :key="lead.name">
+    <div v-for="{ lead, members } in [...teams, last]" :key="lead.agent.name">
       <SidecarMember :member="lead" is-lead />
-      <SidecarMember v-for="member in members" :key="member.name" class="ink-arrive" :member />
-      <Button v-if="lead.state === 'needs'" class="yes" size="lg" @click="hasShipped = true">Ship it</Button>
+      <SidecarMember v-for="member in members" :key="member.agent.name" class="ink-arrive" :member />
+      <Button v-if="lead.agent.state === 'needs'" class="yes" size="lg" @click="hasShipped = true">Ship it</Button>
     </div>
   </div>
 </template>

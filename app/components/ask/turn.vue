@@ -2,7 +2,7 @@
 import { AgentAvatar } from "@cela/design";
 
 import { bubblesOf, type Turn } from "~/utils/ask/talk";
-import { chief } from "~/utils/site/chief";
+import { Cast } from "~/utils/site/cast";
 
 const { isLast = false, turn } = defineProps<{ isLast?: boolean; turn: Turn }>();
 const isWriting = computed(() => turn.state === "thinking" || turn.state === "working");
@@ -15,10 +15,10 @@ const isWriting = computed(() => turn.state === "thinking" || turn.state === "wo
     </h2>
     <TrunkStop>
       <template #mark>
-        <AgentAvatar v-bind="chief" follow="pointer" :size="72" :state="turn.state" />
+        <AgentAvatar v-bind="Cast.chief" follow="pointer" :size="72" :state="turn.state" />
       </template>
       <div class="answer" :aria-busy="isWriting" aria-live="polite">
-        <p class="author">An AI answers for me</p>
+        <p class="author">My Chief of Staff</p>
         <AskBubble
           v-for="(bubble, order) in bubblesOf(turn, isLast)"
           :key="order"

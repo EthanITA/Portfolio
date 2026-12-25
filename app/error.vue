@@ -2,6 +2,8 @@
 import { AgentAvatar } from "@cela/design";
 import type { NuxtError } from "#app";
 
+import { Cast } from "~/utils/site/cast";
+
 const { error } = defineProps<{ error: NuxtError }>();
 
 useSeoMeta({ title: String(error.status) });
@@ -10,7 +12,7 @@ useSeoMeta({ title: String(error.status) });
 <template>
   <NuxtLayout>
     <section class="lost">
-      <AgentAvatar name="Chief of Staff" rank="chief" :size="72" asleep />
+      <AgentAvatar v-bind="Cast.chief" :size="72" asleep />
       <h1 class="title">There's nothing at this address.</h1>
       <NuxtLink class="ink-btn ink-btn--primary action" to="/">Back to the start</NuxtLink>
     </section>
