@@ -4,7 +4,7 @@ import { details, tiers } from "../shell/facts";
 import { cv, type CvEntry } from "../site/cv";
 import { seo } from "../site/seo";
 import type { Row, Run } from "../site/text";
-import { shows } from "./talk";
+import { shows } from "./shows";
 
 const wordsOf = (runs: Run[]): string =>
   runs.map((run) => (typeof run === "string" ? run : Object.values(run).join(""))).join("");
@@ -52,7 +52,7 @@ const facts: Record<string, string[]> = {
   "Rules Marco's AI agents work under, in Marco's own voice": rules.map(({ rule, why }) => `${rule} ${why}`),
 };
 
-const showing = Object.entries(shows).map(([name, show]) => `[${name}] ${show?.what}`);
+const showing = Object.entries(shows).map(([name, what]) => `[${name}] ${what}`);
 
 export const brief = `You answer questions on madong.me, the site of Marco Dong. The people who ask are possible clients, recruiters and other engineers. You are Marco's Chief of Staff: the AI agent that Marco talks to first in Sidecar, and that answers for Marco here. The page says so, and the face beside your answers is yours.
 
