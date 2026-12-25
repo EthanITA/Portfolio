@@ -1,10 +1,10 @@
-import { rules } from "../how/rules";
-import { habits } from "../sage/habits";
-import { details, tiers } from "../shell/facts";
-import { cv, type CvEntry } from "../site/cv";
-import { seo } from "../site/seo";
-import type { Row, Run } from "../site/text";
-import { shows } from "./shows";
+import { shows } from "../../../app/utils/ask/shows";
+import { rules } from "../../../app/utils/how/rules";
+import { habits } from "../../../app/utils/sage/habits";
+import { details, tiers } from "../../../app/utils/shell/facts";
+import { cv, type CvEntry } from "../../../app/utils/site/cv";
+import { seo } from "../../../app/utils/site/seo";
+import type { Row, Run } from "../../../app/utils/site/text";
 
 const wordsOf = (runs: Run[]): string =>
   runs.map((run) => (typeof run === "string" ? run : Object.values(run).join(""))).join("");

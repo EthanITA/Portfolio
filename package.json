@@ -8,7 +8,7 @@
     "cv:pdf": "tsx tools/cv/pdf.ts",
     "icons": "tsx tools/icons/render.ts",
     "dev": "nuxt dev --port 3100 --host localhost",
-    "generate": "nuxt generate",
+    "generate": "pnpm build",
     "postinstall": "nuxt prepare",
     "preview": "nuxt preview",
     "format": "prettier --write \"app/**/*.vue\"",

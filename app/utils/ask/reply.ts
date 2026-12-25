@@ -7,7 +7,7 @@ interface Reading {
 }
 
 export const readReply = async ({ asked, onWords, signal }: Reading): Promise<void> => {
-  const response = await fetch("/ask", {
+  const response = await fetch("/api/ask", {
     body: JSON.stringify(asked),
     headers: { "content-type": "application/json" },
     method: "POST",

@@ -115,10 +115,22 @@ export default defineNuxtConfig({
     },
   },
   modules: ["@nuxtjs/seo"],
-  // Cloudflare Pages answers a folder index with a 308 to its trailing slash, and every canonical is slashless.
-  nitro: { prerender: { autoSubfolderIndex: false, crawlLinks: true, routes: ["/"] } },
+  nitro: {
+    cloudflare: {
+      // A config written by the build replaces the variables and the AI binding that are set in Cloudflare's dashboard.
+      deployConfig: false,
+      // Every page is a file, so only the API wakes the server, and the rules in _redirects keep working.
+      pages: { defaultRoutes: false, routes: { include: ["/api/*"] } },
+    },
+    // Cloudflare Pages answers a folder index with a 308 to its trailing slash, and every canonical is slashless.
+    prerender: {
+      autoSubfolderIndex: false,
+      crawlLinks: true,
+      routes: ["/", "/404.html", "/robots.txt", "/sitemap.xml"],
+    },
+  },
   ogImage: { defaults: { height: 630, width: 1200 }, zeroRuntime: true },
-  routeRules: { "/200.html": { robots: false }, "/404.html": { robots: false } },
+  routeRules: { "/404.html": { robots: false } },
   robots: {
     groups: [{ allow: ["/"], userAgent: aiCrawlers }],
   },
