@@ -16,7 +16,7 @@ importers:
         version: 1.25.0(zod@4.6.7)
       '@cela/design':
         specifier: github:cela-sage/design
-        version: https://codeload.github.com/cela-sage/design/tar.gz/62b4bec4b1204d158b6a4de68fde1729380afcd7(vue@3.5.44(typescript@6.0.3))
+        version: https://codeload.github.com/cela-sage/design/tar.gz/be1172a8a00adcf3879ae8a93d96761306ab5357(vue@3.5.44(typescript@6.0.3))
       '@nuxtjs/seo':
         specifier: ^6.0.1
         version: 6.0.1(c30722af60d11fc285a100ac8e624894)
@@ -125,8 +125,8 @@ packages:
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
 
-  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/62b4bec4b1204d158b6a4de68fde1729380afcd7':
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/cela-sage/design/tar.gz/62b4bec4b1204d158b6a4de68fde1729380afcd7}
+  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/be1172a8a00adcf3879ae8a93d96761306ab5357':
+    resolution: {gitHosted: true, integrity: sha512-Hq0jLkFEC5/MkkIqxMSZ/7+Jm43rjCWPTzIJwU2ZlxZYsYfILCjezkb6dcOLT8gzK6ChAPHz4KjZkqnXqZeAuw==, tarball: https://codeload.github.com/cela-sage/design/tar.gz/be1172a8a00adcf3879ae8a93d96761306ab5357}
     version: 1.0.0
     peerDependencies:
       monaco-editor: ^0.57.0
@@ -2698,7 +2698,7 @@ snapshots:
       fontkitten: 1.0.3
     optional: true
 
-  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/62b4bec4b1204d158b6a4de68fde1729380afcd7(vue@3.5.44(typescript@6.0.3))':
+  '@cela/design@https://codeload.github.com/cela-sage/design/tar.gz/be1172a8a00adcf3879ae8a93d96761306ab5357(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       vue: 3.5.44(typescript@6.0.3)
 
