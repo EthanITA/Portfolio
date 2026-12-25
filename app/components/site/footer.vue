@@ -8,7 +8,8 @@ import { links, nav } from "~/utils/site/links";
       <NuxtLink v-for="{ label, to } in nav" :key="to" class="item" :to>{{ label }}</NuxtLink>
     </nav>
     <p class="made">
-      <span>Milan</span>{{ " " }}
+      <span>Milan</span>
+      {{ " " }}
       <a class="item" :href="links.ink">Set in Ink</a>
     </p>
   </footer>

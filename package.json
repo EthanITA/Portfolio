@@ -11,6 +11,8 @@
     "generate": "nuxt generate",
     "postinstall": "nuxt prepare",
     "preview": "nuxt preview",
+    "format": "prettier --write \"app/**/*.vue\"",
+    "format:check": "prettier --check \"app/**/*.vue\"",
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
@@ -27,6 +29,7 @@
     "@takumi-rs/core": "^2.16.2",
     "@types/node": "^24.19.0",
     "playwright": "^1.64.1",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",

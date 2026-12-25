@@ -9,7 +9,8 @@ const { entry } = defineProps<{ entry: CvEntry }>();
     <div>
       <h3 class="title">{{ entry.title }}</h3>
       <p class="sub">
-        <span>{{ entry.org }}</span>{{ " " }}
+        <span>{{ entry.org }}</span>
+        {{ " " }}
         <span class="when">{{ entry.when }}</span>
       </p>
     </div>

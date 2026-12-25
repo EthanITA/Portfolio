@@ -20,10 +20,15 @@ const swell = Cues.style(cues.at(-1) ?? {});
   <div class="title" :data-size="size">
     <h1 class="words">
       <template v-for="({ cue, word }, index) in first" :key="index">
-        <span class="ink-kinetic__mask"><span class="ink-cue ink-rise" :style="cue">{{ word }}</span></span>{{ " " }}
+        <span class="ink-kinetic__mask">
+          <span class="ink-cue ink-rise" :style="cue">{{ word }}</span>
+        </span>
+        {{ " " }}
       </template>
       <span class="last">
-        <span class="ink-kinetic__mask"><span class="ink-cue ink-rise" :style="last.cue">{{ last.word }}</span></span>
+        <span class="ink-kinetic__mask">
+          <span class="ink-cue ink-rise" :style="last.cue">{{ last.word }}</span>
+        </span>
         <span class="spoken">.</span>
         <span
           ref="stop"

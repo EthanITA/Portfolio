@@ -14,7 +14,8 @@ const { fall } = useFall();
 
   &[data-full="false"] {
     clip-path: circle(
-      calc(var(--flood) * var(--flood) * hypot(100vw, 100vh) * 1.05) at calc(var(--spacing-pad) + var(--spacing-mark) / 2) 0
+      calc(var(--flood) * var(--flood) * hypot(100vw, 100vh) * 1.05) at
+        calc(var(--spacing-pad) + var(--spacing-mark) / 2) 0
     );
   }
 }

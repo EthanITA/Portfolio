@@ -15,7 +15,8 @@ const { isLead = false, member } = defineProps<{ isLead?: boolean; member: Membe
       :size="isLead ? 48 : 32"
     />
     <p>
-      <span class="name">{{ member.name }}</span>{{ " " }}
+      <span class="name">{{ member.name }}</span>
+      {{ " " }}
       <span class="says">{{ member.says }}</span>
     </p>
   </div>

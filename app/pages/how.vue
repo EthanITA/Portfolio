@@ -31,7 +31,9 @@ const steps: Step[] = [
     </template>
 
     <TrunkStop v-for="({ rule, why }, index) in rules" :key="rule" :title="rule" :say="why">
-      <template #mark><span class="number">{{ index + 1 }}</span></template>
+      <template #mark>
+        <span class="number">{{ index + 1 }}</span>
+      </template>
     </TrunkStop>
 
     <TrunkStop title="From the ask to shipped">
