@@ -16,6 +16,7 @@ interface Talk {
 
 // One conversation for the whole visit, so what was asked at the foot of one page is still there on the next.
 export const useTalk = createSharedComposable((): Talk => {
+  const id = crypto.randomUUID();
   const said = shallowRef<Turn[]>([]);
   const writing = shallowReactive(new Set<AbortController>());
   const isWriting = computed(() => writing.size > 0);
@@ -25,8 +26,10 @@ export const useTalk = createSharedComposable((): Talk => {
     writing.add(mine);
     const earlier = said.value.filter(({ state, words }) => state === "idle" && words).slice(-10);
     const asked = {
+      isTyped: !!turn.question.isTyped,
       question: turn.question.text,
       said: earlier.map(({ question, words }) => ({ answer: words, question: question.text })),
+      talk: id,
       topic,
     };
     const onWords = (words: string): void => {

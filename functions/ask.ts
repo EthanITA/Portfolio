@@ -3,10 +3,11 @@ import type { Stream } from "@anthropic-ai/sdk/streaming";
 
 import { Asked } from "../app/utils/ask/asked";
 import { brief } from "../app/utils/ask/brief";
+import { type Ai, through } from "../app/utils/ask/gateway";
 import { topics } from "../app/utils/ask/topics";
 
 interface Context {
-  env: { ANTHROPIC_API_KEY: string };
+  env: { AI: Ai; ANTHROPIC_API_KEY: string };
   request: Request;
 }
 
@@ -25,13 +26,20 @@ const wordsOf = (events: Stream<Anthropic.RawMessageStreamEvent>): ReadableStrea
   });
 
 // A missing key or a reached spending limit throws here, so the page gets an error and offers an email instead.
+// The gateway takes the key for ours only in x-api-key, and the SDK alone would send it as a bearer token.
 export const onRequestPost = async ({ env, request }: Context): Promise<Response> => {
   const { data: asked } = Asked.safeParse(await request.json());
   if (!asked) return new Response("Send one question and up to ten earlier answers.", { status: 400 });
 
-  const { question, said, topic = "anything" } = asked;
+  const { isTyped, question, said, talk, topic = "anything" } = asked;
   const { subject } = topics[topic];
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 20_000 });
+  const client = new Anthropic({
+    apiKey: null,
+    defaultHeaders: { "x-api-key": env.ANTHROPIC_API_KEY },
+    fetch: through(env.AI, { isTyped, site: new URL(request.url).host, talk, topic }),
+    maxRetries: 1,
+    timeout: 20_000,
+  });
   const events = await client.messages.create({
     max_tokens: 4000,
     messages: [
