@@ -13,6 +13,7 @@ import {
   place,
   type Point,
   pour,
+  type Route,
   route,
   share,
   show,
@@ -22,6 +23,7 @@ import {
   type Who,
 } from "@cela/design/film";
 
+import { Cast } from "../../../app/utils/site/cast";
 import { BEAT } from "./beat";
 import { SEAT } from "./chief";
 
@@ -34,10 +36,11 @@ interface Mate {
   size: number;
 }
 
+// A padlock can be seen through, so its string is tied to the top of it and not to its middle.
 const LEADS = [
-  { members: ["Pike", "Esme"], name: "Nova", x: 440 },
-  { members: ["Ada", "Lia"], name: "Wren", x: 960 },
-  { members: [], name: "Odin", x: 1480 },
+  { lead: Cast.lachlan, members: [Cast.odin, Cast.esme], tie: 364, x: 440 },
+  { lead: Cast.bill, members: [Cast.mo, Cast.rui], tie: 446, x: 960 },
+  { lead: Cast.wren, members: [], tie: 446, x: 1480 },
 ];
 const LEAD = { bar: 316, size: 150, y: 446 };
 const MEMBER = { bar: 632, gap: 260, size: 108, y: 742 };
@@ -63,6 +66,9 @@ export const team = (stage: Stage): Team => {
   const pours: ReturnType<typeof pour>[] = [];
   const mates: Mate[] = [];
 
+  const ring = draw(stage.cast, "path", { fill: "none", stroke: "var(--invert)", "stroke-width": 1.6 });
+  ring.setAttribute("d", window.InkAvatar.head("tile", Cast.wren.wear)?.path ?? "");
+
   const wire = (d: string, { length, start, time }: Record<"length" | "start" | "time", number>): void => {
     const node = draw(chart, "path", { d, "stroke-dasharray": `${length} ${length}` });
     wires.push((now, left) => {
@@ -75,18 +81,22 @@ export const team = (stage: Stage): Team => {
     mates.push({ ...mate, actor: actor(stage.cast, who) });
   };
 
-  for (const [index, { members, name, x }] of LEADS.entries()) {
+  for (const [index, { lead, members, tie, x }] of LEADS.entries()) {
     const start = BEAT.split + 0.06 * index;
-    const points: Point[] = [
-      [SEAT.x, SEAT.y],
-      [SEAT.x, LEAD.bar],
-      [x, LEAD.bar],
-      [x, LEAD.y],
-    ];
-    const down = route(points, 18);
-    const run = pour(stage.back, { radius: 24, route: down, start, time: 0.6, tip: 50 });
+    const downTo = (y: number): Route =>
+      route(
+        [
+          [SEAT.x, SEAT.y],
+          [SEAT.x, LEAD.bar],
+          [x, LEAD.bar],
+          [x, y],
+        ],
+        18,
+      );
+    const string = downTo(tie);
+    const run = pour(stage.back, { radius: 24, route: downTo(LEAD.y), start, time: 0.6, tip: 50 });
     pours.push(run);
-    wire(down.d, { length: down.length, start, time: 0.6 });
+    wire(string.d, { length: string.length, start, time: 0.6 });
     const label = draw(stage.front, "text", {
       fill: "var(--ink-secondary)",
       "font-family": "var(--font-sans)",
@@ -96,9 +106,9 @@ export const team = (stage: Stage): Team => {
       x,
       y: LEAD.y + LEAD.size / 2 + 50,
     });
-    label.textContent = name;
+    label.textContent = lead.name;
     const isAsking = !members.length;
-    seat({ name, rank: "lead" }, { at: [x, LEAD.y], isAsking, label, land: run.land, size: LEAD.size });
+    seat(lead, { at: [x, LEAD.y], isAsking, label, land: run.land, size: LEAD.size });
 
     for (const [place, member] of members.entries()) {
       const from = BEAT.build - 0.42 + 0.05 * (index * 2 + place);
@@ -115,13 +125,9 @@ export const team = (stage: Stage): Team => {
       const flow = pour(stage.back, { radius: 13, route: across, start: from, time: 0.42, tip: 30 });
       pours.push(flow);
       wire(across.d, { length: across.length, start: from, time: 0.42 });
-      seat({ name: member, rank: "member" }, { at: [memberX, MEMBER.y], land: flow.land, size: MEMBER.size });
+      seat(member, { at: [memberX, MEMBER.y], land: flow.land, size: MEMBER.size });
     }
   }
-
-  const ring = draw(stage.cast, "path", { fill: "none", stroke: "var(--invert)", "stroke-width": 1.6 });
-  const { shape } = window.InkAvatar.look("Odin", "lead");
-  ring.setAttribute("d", window.InkAvatar.spec.silhouettes[shape]?.path ?? "");
 
   const act = (
     { actor: one, at: [x, y], isAsking, label, land, size }: Mate,
